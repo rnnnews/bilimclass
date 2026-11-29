@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><title>Bilim Shyny</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#111;--card:#141414;--card2:#1a1a1a;--tx:#eee;--mu:#8a8a8a;--hd:#101010;--nav:#3a3a3a;--g:#27ae60;--g2:#4ec673;--line:#3a3a3a;--seg:#3d3d3d}
+:root[data-theme=light]{--bg:#f2f5f7;--card:#fff;--card2:#fff;--tx:#111;--mu:#777;--hd:#fff;--nav:#e4e8ea;--line:#d5d9dc;--seg:#dfe3e5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#000;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx)}
+#app{position:relative;max-width:430px;height:100%;margin:0 auto;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+header{position:relative;z-index:5;background:var(--hd);border-radius:0 0 15.6px 15.6px;padding:calc(env(safe-area-inset-top,0px) + 8.4px) 10.8px 9.6px;display:flex;align-items:center;gap:8.4px;box-shadow:0 8.4px 0 var(--g);flex:none}
+.av{width:27.6px;height:27.6px;border-radius:50%;background:#4ec673;color:#fff;font-weight:800;font-size:14.4px;display:grid;place-items:center}
+header b{display:block;font-size:11.4px;font-weight:700;color:var(--tx);opacity:.92}header span{color:var(--mu);font-size:10.8px}
+.pic{margin-left:auto;width:27.6px;height:27.6px;border-radius:50%;border:1.8px solid #2b9bd8;background:radial-gradient(#ffd27a,#3fbf8b);box-shadow:0 0 0 1.2px #27ae60}
+#view{flex:1;overflow-y:auto;margin-top:8.4px;background:var(--bg);border-radius:15.6px 15.6px 0 0;padding-bottom:78px;position:relative}
+.ttl{text-align:center;font-size:15.6px;font-weight:800;padding:12px 0 8.4px}.ttl i{font-style:normal;color:var(--g2)}
+.strip{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;justify-content:space-between;padding:3.6px 7.2px 7.2px;border-bottom:1px solid var(--line)}
+.strip div{width:27.6px;text-align:center;color:var(--mu);font-size:11.4px;cursor:pointer}
+.strip div b{display:block;margin-top:4.8px;font-size:15.6px;padding:3.6px 0;border-radius:7.2px;color:var(--tx)}
+.strip div.on{color:var(--g2)}.strip div.on b{background:var(--g2);color:#fff}
+.day{padding:0 8.4px}.dh{display:flex;justify-content:space-between;align-items:center;padding:13.2px 7.2px 8.4px;font-size:15.6px;font-weight:800;scroll-margin-top:66px}
+.dh em{font-style:normal;color:#ccc;opacity:.9}.dh svg{width:18px;stroke:var(--mu)}
+.br{color:var(--mu);font-size:10.2px;font-weight:700;padding:6px 7.2px 4.8px}
+.les{background:var(--card);border-radius:15.6px;padding:13.2px 12px;display:flex;align-items:center;gap:6px;margin-bottom:1.2px;min-height:78px}
+.les .m{flex:1;min-width:0}.les .t{color:#bbb;font-size:12.6px;margin-bottom:3.6px}.les h3{margin:0 0 6px;font-size:13.8px;font-weight:800}
+.les .h{display:flex;gap:6px;color:#d8d8d8;font-size:12.6px;line-height:1.3}.les .h svg{flex:none;width:20.4px;height:16.8px;fill:#2e7d46;margin-top:1.2px}
+.les .h.at svg{fill:none;stroke:#999}
+:root[data-theme=light] .les .t,:root[data-theme=light] .les .h{color:#444}
+.gr{min-width:69.6px;height:69.6px;border-radius:15.6px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;flex:none;width:69.6px;height:42px;min-width:0}
+.ch{width:8.4px;stroke:var(--mu);flex:none;height:15.6px}.none{border:1.2px solid var(--line);border-radius:15.6px;padding:16.8px;text-align:center;font-weight:800;font-size:13.2px;color:#ccc;margin:0 8.4px}
+.ban{background:var(--g);padding:6px 15.6px 0;height:114px;margin-top:-8.4px;display:flex;align-items:center;font-size:28.8px;font-weight:800;line-height:1.05;color:#fff;justify-content:space-between;overflow:hidden}
+.ban span{font-size:54px;opacity:.9}.sheet{margin-top:-18px;background:var(--bg);border-radius:15.6px 15.6px 0 0;padding:13.2px 8.4px;position:relative}
+.seg{display:flex;background:var(--seg);border-radius:18px;padding:3.6px;margin-bottom:13.2px}.seg div{flex:1;text-align:center;padding:9.6px 0;border-radius:15.6px;font-size:13.2px;font-weight:700;color:#bbb;cursor:pointer}
+.seg .on{background:#52c274;color:#fff;box-shadow:0 2.4px 7.2px #0006}
+.sb{background:var(--card);border-radius:15.6px;padding:15.6px 13.2px;margin-bottom:13.2px}.sb .r{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;padding-bottom:12px;border-bottom:1.2px solid var(--line)}
+.sb .r b{font-size:28.8px;font-weight:700}.sb .r b small{font-size:15.6px}.sb p{color:var(--mu);font-size:13.2px;margin:10.8px 0 7.2px}
+.cs{display:flex;gap:10.8px;overflow-x:auto;scrollbar-width:none}.cs div{text-align:center;color:#ccc;font-size:12px;flex:none}.cs b{display:grid;place-items:center;width:69.6px;height:69.6px;border-radius:15.6px;font-size:24px;color:#fff;margin-bottom:7.2px}
+.hd2{font-size:18px;font-weight:800;margin:3.6px 4.8px 1.2px}.hs{color:#ccc;font-size:13.2px;margin:0 4.8px 13.2px}
+.bars{display:flex;gap:7.2px;margin:9.6px 4.8px}.bars i{flex:1;height:8.4px;border-radius:4.8px;background:#3a3a3a}.bars i.f{background:var(--g2)}
+.cnt{font-size:13.2px;margin:0 4.8px 13.2px}
+.hw{background:var(--card);border-radius:15.6px;padding:15.6px 13.2px;display:flex;align-items:center;gap:12px;margin-bottom:10.8px;cursor:pointer}
+.cb{width:38.4px;height:38.4px;border:1.8px solid #999;border-radius:9.6px;flex:none;display:grid;place-items:center}.cb.k{background:var(--g2);border-color:var(--g2)}.cb svg{width:21.6px;stroke:#fff;fill:none;stroke-width:4}
+.hw .m{flex:1}.hw h4{margin:0 0 2.4px;font-size:15.6px}.hw span{color:#ccc;font-size:12.6px}
+.set{display:flex;gap:12px;align-items:center;padding:10.8px 9.6px;font-size:14.4px;cursor:pointer}.set i{width:67.2px;height:67.2px;border-radius:50%;background:#16441f;display:grid;place-items:center}.set i svg{width:33.6px;stroke:#fff;fill:none;stroke-width:2}
+.set b{display:block;font-size:16.2px}.set span{color:#ccc}
+.mt{background:#f2f6f9;color:#0a1a2e;min-height:100%;text-align:center;padding:54px 18px;margin-top:-8.4px}.mt h1{font-size:27.6px;margin:18px 0 6px}.mt h2{font-size:22.8px;margin:18px 0 4.8px}.mt p{font-size:14.4px;line-height:1.45}.mt hr{width:156px;border:0;border-top:1.2px solid #dde;margin:21.6px auto}
+nav{position:absolute;left:8.4px;right:8.4px;bottom:calc(env(safe-area-inset-bottom,0px) + 8.4px);z-index:9;background:var(--nav);border-radius:24px;padding:6px;display:flex;gap:1.2px;box-shadow:0 6px 18px #0006}
+nav div{flex:1;height:45.6px;border-radius:22.8px;display:grid;place-items:center;cursor:pointer}nav div.on{background:#4ec673;flex:1.5}
+nav svg{width:22.8px;height:22.8px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=light] nav svg{stroke:#333}:root[data-theme=light] nav .on svg{stroke:#fff}
+.ad label{display:block;font-size:12px;color:var(--mu);margin:12px 4.8px 4.8px}.ad select{width:100%;padding:10.8px;border-radius:10.8px;background:var(--card);color:var(--tx);border:1.2px solid var(--line);font-size:13.2px}
+.gg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.gg button{padding:12px 0;border-radius:9.6px;border:1.2px solid var(--line);background:var(--card);color:var(--tx);font-size:15.6px;font-weight:800}.gg button.on{background:#4ec673;color:#fff;border-color:#4ec673}
+.go{width:100%;margin-top:15.6px;padding:13.2px;border:0;border-radius:13.2px;background:#4ec673;color:#fff;font-size:14.4px;font-weight:800}
+.al{display:flex;align-items:center;gap:9.6px;background:var(--card);border-radius:12px;padding:9.6px 10.8px;margin-top:7.2px;font-size:12px}.al b{flex:1}.al .gr{width:38.4px;height:28.8px;font-size:15.6px;border-radius:8.4px}.al button{border:0;background:#8b3a3a;color:#fff;border-radius:7.2px;padding:7.2px 9.6px;font-size:10.8px}
+.toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:#4ec673;color:#fff;padding:8.4px 15.6px;border-radius:12px;font-weight:700;font-size:12px;z-index:20;transition:opacity .4s}
+@media(min-width:431px){#app{height:min(100%,900px);margin-top:calc((100% - min(100%,900px))/2);border-radius:18px}}
+
+html{font-size:14px}
+header{box-shadow:0 12px 0 var(--g);padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 12px;gap:12px}
+.av,.pic{width:42px;height:42px}.av{font-size:22px}.pic{border-width:3px}
+header b{font-size:16px}header span{font-size:14px}
+#view{margin-top:12px;padding-bottom:96px}
+.ttl{font-size:18px;padding:14px 0 10px}
+.strip{padding:4px 8px 8px}.strip div{width:38px;font-size:13px}.strip div b{font-size:18px;margin-top:4px;padding:6px 0;border-radius:10px}
+.dh{font-size:18px;padding:16px 8px 10px;scroll-margin-top:96px}.dh svg{width:20px}
+.br{font-size:12px;padding:8px 8px 6px}
+.day{padding:0 12px}
+.les{padding:14px 16px;min-height:0;border-radius:20px;gap:8px}
+.les .t{font-size:13px;margin-bottom:4px}.les h3{font-size:16px;margin:0 0 6px}.les .h{font-size:14px;gap:8px}.les .h svg{width:20px;height:16px}
+.gr{width:42px;height:42px;min-width:0;font-size:20px;border-radius:13px}
+.ch{width:9px;height:16px}
+.none{font-size:15px;padding:20px;border-radius:20px;margin:0 12px}
+.ban{height:120px;font-size:30px;padding:6px 20px 0}.ban span{font-size:56px}.sheet{margin-top:-18px;padding:16px 12px}
+.seg{padding:4px;margin-bottom:16px;border-radius:22px}.seg div{font-size:14px;padding:10px 0;border-radius:18px}
+.sb{padding:16px;border-radius:20px;margin-bottom:14px}.sb .r{font-size:16px;padding-bottom:12px}.sb .r b{font-size:30px}.sb .r b small{font-size:16px}.sb p{font-size:13px;margin:12px 0 8px}
+.cs{gap:10px}.cs div{font-size:12px}.cs b{width:42px;height:42px;font-size:20px;border-radius:13px;margin:0 auto 6px}
+.hd2{font-size:19px;margin:4px 6px 2px}.hs{font-size:14px;margin:0 6px 14px}.bars{gap:8px;margin:10px 6px}.bars i{height:8px}.cnt{font-size:14px;margin:0 6px 14px}
+.hw{padding:14px 16px;gap:14px;border-radius:20px;margin-bottom:10px}.cb{width:28px;height:28px;border-radius:8px;border-width:2px}.cb svg{width:18px}.hw h4{font-size:16px}.hw span{font-size:13px}
+.set{gap:14px;padding:12px 8px}.set i{width:46px;height:46px}.set i svg{width:24px}.set b{font-size:16px}.set span{font-size:14px}
+.mt{padding:60px 24px}.mt svg{width:130px}.mt h1{font-size:28px}.mt h2{font-size:22px}.mt p{font-size:14px}.mt hr{width:150px}
+nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);padding:6px;border-radius:30px}
+nav div{height:46px;border-radius:23px}nav svg{width:24px;height:24px}
+.ad label{font-size:13px;margin:14px 6px 6px}.ad select{padding:12px;font-size:15px;border-radius:14px}
+.gg{gap:6px}.gg button{padding:12px 0;font-size:17px;border-radius:12px}.go{padding:14px;font-size:16px;border-radius:16px;margin-top:18px}
+.al{font-size:14px;padding:10px 12px;border-radius:14px;gap:10px}.al .gr{width:38px;height:32px;font-size:17px;border-radius:10px}.al button{padding:8px 10px;font-size:13px}
+.toast{font-size:14px;padding:10px 18px;top:70px}
+</style></head><body><div id="app"><header><div class="av">М</div><div><b>Муратов Даниял</b><span>7 Ж</span></div><div class="pic"></div></header><div id="view"></div><nav id="nav"></nav></div>
+<script>
+const $=s=>document.querySelector(s);
+const DN=['Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі','Жексенбі'],AB=['Дс','Сс','Ср','Бс','Жм','Сб','Жс'];
+const KZ='Қазақ тілі мен әдебиеті',EN='Шетел тілі (Ағылшын тілі)',AL='Алгебра',KT='Қазақстан тарихы',RT='Орыс тілі',RL='Орыс әдебиеті',GE='Геометрия',BI='Биология',PH='Физика',GO='География',PE='Дене шынықтыру';
+const S=[
+[[1,KZ,'2-тапсырма,жазбаша ,ережені жаттау.89-бет'],[2,'Химия','§9 4-задание'],[3,KZ,'5-т.,96-бет.Ережені жаттау.',7],[4,RL,'с 87-93'],[5,AL,'№ 23.4,23.12(1,4), 23.5(3,6)'],[6,AL,'п.24 стр. 145 № 24.5(2), 24.6(2)',4]],
+[[0,KZ,'5-т.,96-бет.Ережені жаттау.'],[1,EN,'ex 5, 6 p 42 (review)',9],[2,GO,'Рассмотрите физическую карту мира и выполните задания:\n1. Найдите и покажите на карте 2 материка.'],[3,RT,'выучить правило, выполнить задание'],[4,BI,'задание «Синтез» из учебника — написать небольшое эссе (5–7 предложений) на тему «Эволюция кровеносной системы беспозв...'],[5,EN,'review',10],[6,PE,'Утренняя зарядка']],
+[[0,GE,'Номер 11.1'],[1,AL,'п.24 стр. 145  № 24.5(2), 24.6(2)'],[2,KT,'п18-19 читать',7],[3,RT,'упр 234',7],[4,'Дүниежүзі тарихы','параграф 10'],[5,PE,'Утренняя зарядка'],[6,PH,'Ответить на вопросы к § 14']],
+[[0,'Сынып сағаты','не предусмотрено'],[1,BI,'1-й уровень (для всех): 10 тестов по §22 (стр. 96–99) (тестовый лист) – проверяется на следующем уроке игрой «Бәйге».'],[2,'Информатика және жасанды интеллект','стр 46'],[3,RT,'упр 246'],[4,KZ,'Ережелерді қайталау',9],[5,GE,'Доказать.',0,1],[6,'Көркем еңбек','Изучить']],
+[[1,GO,'«Найди и покажи на карте»\nИспользуя физическую карту мира:\n1. Покажите 3 океана.'],[2,EN,'wb ex 6 p 29'],[3,PH,'Ответить на контрольные вопросы'],[4,RL,'с 94-96'],[5,PE,'Утренняя зарядка'],[6,KT,'п 18-19 читать']],[],[]];
+const T=['13:10','14:20','15:10','16:10','17:00','18:00','18:50'],E=['14:05','15:05','15:55','16:55','17:45','18:45','19:35'];
+const tm=(d,n)=>n==0?[d<2?'13:20':'13:10',E[0]]:[T[n],E[n]];
+const dateOf=d=>23+d+' қараша';
+const HIST={[KZ]:[[9,'26 қар.'],[7,'23 қар.'],[7,'17 қар.'],[9,'16 қар.'],[8,'16 қар.'],[8,'09 қар.'],[8,'02 қар.']],[KT]:[[7,'25 қар.'],[6,'18 қар.']]};
+const BASEP={[KZ]:73,[KT]:65,[RT]:77};
+const HW=[['Дүйсенбі, 30 қараша','Ертең',[[KZ,'105-бет 5-тапсырма айту'],[RL,'с 96-97'],[AL,'п.25 стр. 150   № 24.8, 25.2']]],
+['Сейсенбі, 01 желтоқсан','',[[EN,'WB ex 1, 2 p 30'],[RT,'упр 248'],[BI,'1-й уровень – 10 тестов по §23 (стр. 99–102), проверяется на следующем уроке в игровой форме; 2-й уровень (для одаренных...'],['Дене шынықтыру','Утренняя зарядка']]],
+['Сәрсенбі, 02 желтоқсан','',[['Дүниежүзі тарихы','параграф 12 пересказ']]],
+['Бейсенбі, 03 желтоқсан','',[[BI,'Прочитать §24.  Вопрос «Дискуссия» из учебника – «Возможна ли жизнь без дыхания?» – написать аргументированный ответ в 4...'],['Информатика және жасанды интеллект','повторение']]]];
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let added=ld('added')||[],done=ld('done')||{},tab=0,day=0,sub=0,hsub=0,theme=ld('theme')||'dark';
+document.documentElement.dataset.theme=theme;
+const gc=v=>v>=9?'#4a7a65':v>=7?'#7f9150':v==6?'#98992a':v==5?'#a88a32':'#8b3a3a';
+const gradeOf=(d,n)=>{const a=added.filter(x=>x.d==d&&x.n==n).pop();if(a)return a.v;const l=S[d].find(x=>x[0]==n);return l&&l[3]||0};
+const HOME='<svg viewBox="0 0 24 20"><path d="M12 1L1 10h3v9h6v-6h4v6h6v-9h3z"/></svg>',CLIP='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg>',CH='<svg class="ch" viewBox="0 0 8 14" fill="none" stroke-width="2"><path d="M1 1l6 6-6 6"/></svg>',SH='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6h14v-6"/></svg>';
+const IC=['<rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="16" cy="16" r=".8"/>','<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/>','<rect x="5" y="4" width="14" height="17" rx="3.5"/><path d="M5 8.5h14"/>','<path d="M7 8h10a4 4 0 014 4v2a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-2a4 4 0 014-4z"/><path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"/>','<path d="M4 7h16M4 12h16M4 17h16"/>','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'];
+function nav(){$('#nav').innerHTML=IC.map((p,i)=>`<div class="${i==tab?'on':''}" onclick="go(${i})"><svg viewBox="0 0 24 24">${p}</svg></div>`).join('')}
+function go(i){tab=i;nav();render()}
+function render(){const v=$('#view');v.scrollTop=0;v.innerHTML=[sched,grades,hw,maint,sett,admin][tab]();if(tab==0)bindS()}
+function strip(){return`<div class="strip">${AB.map((a,i)=>`<div class="${i==day?'on':''}" onclick="pick(${i})">${a}<b>${23+i}</b></div>`).join('')}</div>`}
+function sched(){let h='<div class="ttl">Кесте <i>қарау</i></div>'+strip();
+S.forEach((L,d)=>{h+=`<div class="day" id="d${d}"><div class="dh">${DN[d]} · ${dateOf(d)}${SH.replace('<svg','<svg ')}</div>`;
+if(!L.length)h+='</div><div class="none">Бұл күні сабақ кестесі жоқ</div>';else{L.forEach(l=>{const[n,s,w,g,at]=l,[a,b]=tm(d,n),v=gradeOf(d,n);
+if(n==1||n==3||n==5)h+='<div class="br">Қоңырау 15 минут</div>';if(n==2||n==4||n==6)h+='<div class="br">Қоңырау 5 минут</div>';
+h+=`<div class="les"><div class="m"><div class="t">${a} — ${b}</div><h3>${n}. ${s}</h3><div class="h${at?' at':''}">${at?CLIP:HOME}<div>${w.replace(/\n/g,'<br>')}</div></div></div>${v?`<div class="gr" style="background:${gc(v)}">${v}</div>`:''}${CH}</div>`});h+='</div>'}});return h}
+function bindS(){const v=$('#view');v.onscroll=()=>{let c=0;for(let d=0;d<7;d++){const e=$('#d'+d);if(e&&e.offsetTop-v.scrollTop<190)c=d}if(c!=day){day=c;document.querySelectorAll('.strip div').forEach((e,i)=>e.classList.toggle('on',i==c))}}}
+function pick(i){day=i;document.querySelectorAll('.strip div').forEach((e,j)=>e.classList.toggle('on',j==i));const v=$('#view'),e=$('#d'+i);v.scrollTo({top:e.offsetTop-150,behavior:'smooth'})}
+function subjects(){const m={};S.forEach((L,d)=>L.forEach(l=>{m[l[1]]=m[l[1]]||[];}));Object.keys(HIST).forEach(k=>m[k]=m[k]||[]);return Object.keys(m)}
+function sg(s){const o=[];added.slice().reverse().forEach(a=>{const l=S[a.d].find(x=>x[0]==a.n);if(l&&l[1]==s)o.push([a.v,dateOf(a.d).replace('қараша','қар.')])});
+(HIST[s]||[]).forEach(x=>o.push(x));S.forEach((L,d)=>L.forEach(l=>{if(l[1]==s&&l[3]&&!(HIST[s]||[]).length)o.push([l[3],dateOf(d).replace('қараша','қар.')])}));return o}
+function pct(s,g){if(!g.length)return'—';if(BASEP[s]&&!added.some(a=>{const l=S[a.d].find(x=>x[0]==a.n);return l&&l[1]==s}))return BASEP[s]+'<small>%</small>';return Math.round(g.reduce((a,b)=>a+b[0],0)/g.length*10)+'<small>%</small>'}
+function banner(t,e){return`<div class="ban"><div>${t}</div><span>${e}</span></div><div class="sheet">`}
+function grades(){let h=banner('Бағалар','📋')+`<div class="seg"><div class="${sub==0?'on':''}" onclick="sub=0;render()">Пән бойынша</div><div class="${sub==1?'on':''}" onclick="sub=1;render()">Қорытынды</div></div>`;
+subjects().forEach(s=>{const g=sg(s);if(sub==0)h+=`<div class="sb"><div class="r">${s}<b>${pct(s,g)}</b></div><p>Соңғы бағалар</p><div class="cs">${g.length?g.map(x=>`<div><b style="background:${gc(x[0])}">${x[0]}</b>${x[1]}</div>`).join(''):'<span style="color:var(--mu);font-size:12px">Бағалар әлі жоқ</span>'}</div></div>`;
+else{const a=g.length?Math.round(g.reduce((a,b)=>a+b[0],0)/g.length):0;h+=`<div class="sb"><div class="r">${s}<b style="color:${a?gc(a):'#777'}">${a||'—'}</b></div></div>`}});return h+'</div>'}
+function hw(){let h=banner('Үй<br>тапсырмасы','🧑‍🎓')+`<div class="seg"><div class="${hsub==0?'on':''}" onclick="hsub=0;render()">Ағымдағы</div><div class="${hsub==1?'on':''}" onclick="hsub=1;render()">Өткен апта</div></div>`;
+const days=hsub==0?HW:S.map((L,d)=>[DN[d]+', '+dateOf(d),'',L.filter(l=>l[2]).map(l=>[l[1],l[2]])]).filter(x=>x[2].length);
+days.forEach((D,i)=>{const k=hsub+'-'+i;const c=D[2].filter((_,j)=>hsub==1||done[k+'-'+j]).length;
+h+=`<div class="hd2">${D[0]}</div>${D[1]?`<div class="hs">${D[1]}</div>`:''}<div class="bars">${D[2].map((_,j)=>`<i class="${hsub==1||done[k+'-'+j]?'f':''}"></i>`).join('')}</div><div class="cnt">Орындалған тапсырмалар: ${c}/${D[2].length}</div>`;
+D[2].forEach((x,j)=>{const on=hsub==1||done[k+'-'+j];h+=`<div class="hw" onclick="${hsub==0?`tg('${k}-${j}')`:''}"><div class="cb ${on?'k':''}">${on?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>':''}</div><div class="m"><h4>${x[0]}</h4><span>${x[1]}</span></div>${CH}</div>`})});return h+'</div>'}
+function tg(k){done[k]=!done[k];sv('done',done);const t=$('#view').scrollTop;render();$('#view').scrollTop=t}
+function maint(){return`<div class="mt"><svg width="250" viewBox="0 0 100 90"><path d="M50 5L95 80Q97 86 90 86H10Q3 86 5 80z" fill="#ffd60a" stroke="#f5c400" stroke-width="3" stroke-linejoin="round"/><rect x="45" y="30" width="10" height="28" rx="5" fill="#fff"/><circle cx="50" cy="69" r="5.5" fill="#fff"/></svg><h1>Bilim Shyñy</h1><h2>Техникалық жұмыстар</h2><p>Порталда техникалық жұмыстар жүргізіліп жатыр. Кейінірек кіруіңізді сұраймыз. Уақытша қолайсыздық үшін кешірім сұраймыз.</p><hr><h2>Технические работы</h2><p>На портале проводятся технические работы. Пожалуйста, зайдите позже. Приносим извинения за временные неудобства.</p></div>`}
+function sett(){return`<div style="padding:calc(env(safe-area-inset-top,0px) + 16.8px) 10.8px"><div style="text-align:center;font-size:22.8px;font-weight:800;margin-bottom:18px">Баптаулар</div><div class="set" onclick="theme=theme=='dark'?'light':'dark';sv('theme',theme);document.documentElement.dataset.theme=theme;render()"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" stroke-width="4"/></svg></i><div><b>Жүйе түсі</b><span>${theme=='dark'?'Қара түсті':'Ақ түсті'}</span></div></div><div class="set"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><div><b>Қолданба тілі</b><span>Қазақша</span></div></div></div>`}
+let aD=0,aN=null,aV=0;
+function admin(){const L=S[aD];if(aN===null||!L.some(l=>l[0]==aN))aN=L.length?L[0][0]:null;
+let h=banner('Әкімші<br>панелі','🛡️')+`<div class="ad"><label>Күн</label><select onchange="aD=+this.value;aN=null;render()">${DN.map((n,i)=>`<option value="${i}" ${i==aD?'selected':''}>${n} · ${dateOf(i)}</option>`).join('')}</select><label>Сабақ</label><select onchange="aN=+this.value">${L.length?L.map(l=>`<option value="${l[0]}" ${l[0]==aN?'selected':''}>${l[0]}. ${l[1]}</option>`).join(''):'<option>Сабақ жоқ</option>'}</select><label>Баға</label><div class="gg">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button class="${i==aV?'on':''}" onclick="aV=${i};render2()">${i}</button>`).join('')}</div><button class="go" onclick="addG()">Баға қою</button><label style="margin-top:20.4px">Қойылған бағалар (${added.length})</label>`;
+added.slice().reverse().forEach(a=>{const l=S[a.d].find(x=>x[0]==a.n);h+=`<div class="al"><div class="gr" style="background:${gc(a.v)}">${a.v}</div><b>${l?l[1]:''}<br><small style="color:var(--mu)">${a.n}-сабақ · ${dateOf(a.d)}</small></b><button onclick="delG(${a.id})">✕</button></div>`});return h+'</div></div>'}
+function render2(){const t=$('#view').scrollTop;render();$('#view').scrollTop=t}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#app').appendChild(e);setTimeout(()=>e.style.opacity=0,1400);setTimeout(()=>e.remove(),1900)}
+function addG(){if(aN===null)return toast('Выберите урок');if(!aV)return toast('Выберите оценку');added.push({id:Date.now(),d:aD,n:aN,v:aV});sv('added',added);aV=0;render2();toast('Оценка добавлена ✓')}
+function delG(id){added=added.filter(a=>a.id!=id);sv('added',added);render2()}
+nav();render();
+</script></body></html>
