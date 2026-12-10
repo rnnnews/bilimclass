@@ -66,7 +66,6 @@
                  L 188 796
                  C 150.5 796, 120 765.5, 120 728 Z"
               fill="url(#pocketGrad)"/>
-        <!-- Subtle top lip highlight -->
         <path d="M 122 520 L 368 520 C 412 520, 434 596, 512 596 C 590 596, 612 520, 656 520 L 902 520"
               fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3"/>
       </g>
@@ -108,7 +107,7 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       const swCode = `
-        const CACHE = 'wallet-pwa-v5';
+        const CACHE = 'wallet-pwa-v7';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
           self.skipWaiting();
@@ -140,7 +139,7 @@
     --bg: #000000;
     --surface: #1c1c1e;
     --surface-2: #2c2c2e;
-    --surface-pill: rgba(44, 44, 46, 0.82);
+    --surface-pill: rgba(44, 44, 46, 0.78);
     --text: #ffffff;
     --text-muted: rgba(235, 235, 245, 0.56);
     --separator: rgba(255, 255, 255, 0.11);
@@ -157,6 +156,14 @@
     padding: 0;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   html, body {
@@ -186,7 +193,7 @@
     pointer-events: none;
   }
 
-  /* Header & Large iOS Buttons */
+  /* Header & iOS Buttons */
   .header {
     display: flex;
     align-items: center;
@@ -210,12 +217,12 @@
   .header-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
 
   .circle-btn {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: var(--surface-pill);
@@ -226,7 +233,7 @@
     cursor: pointer;
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     transition: transform 0.22s var(--ease-spring), background 0.2s ease;
   }
 
@@ -236,22 +243,22 @@
   }
 
   .capsule {
-    height: 56px;
+    height: 48px;
     border-radius: 999px;
     background: var(--surface-pill);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
-    padding: 4px 6px;
-    gap: 6px;
+    padding: 4px;
+    gap: 4px;
   }
 
   .capsule-btn {
-    width: 62px;
-    height: 48px;
+    width: 52px;
+    height: 40px;
     border-radius: 999px;
     border: none;
     background: transparent;
@@ -529,8 +536,8 @@
   }
 
   .search-pill {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
     border-radius: 999px;
     background: rgba(44, 44, 46, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -539,7 +546,7 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: center;
-    padding: 0 15px;
+    padding: 0 14px;
     transition: width 0.42s var(--ease-ios), background 0.25s ease;
     overflow: hidden;
   }
@@ -629,7 +636,7 @@
   }
 
   .detail-capsule {
-    height: 56px;
+    height: 48px;
     border-radius: 999px;
     background: var(--surface-pill);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -637,13 +644,13 @@
     -webkit-backdrop-filter: blur(24px);
     display: flex;
     align-items: center;
-    padding: 4px 6px;
-    gap: 6px;
+    padding: 4px;
+    gap: 4px;
   }
 
   .detail-pill-btn {
-    width: 56px;
-    height: 48px;
+    width: 46px;
+    height: 40px;
     border-radius: 999px;
     border: none;
     background: transparent;
@@ -921,7 +928,7 @@
 
   .popover {
     position: fixed;
-    top: 76px;
+    top: 68px;
     right: 16px;
     width: 248px;
     background: rgba(44, 44, 46, 0.95);
@@ -1101,24 +1108,24 @@
 
     <div class="header-right">
       <button class="circle-btn" id="plusBtn" aria-label="Меню добавления и управления">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
-          <path d="M12 5v14M5 12h14"/>
+        <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round">
+          <path d="M12 4.5v15M4.5 12h15"/>
         </svg>
       </button>
 
       <div class="capsule">
         <button class="capsule-btn" id="cubeBtn" aria-label="Собрать стопку">
-          <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
-            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
-            <path d="M8 5.25l8 4.5"/>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 2.5l8.2 4.7v9.6L12 21.5l-8.2-4.7V7.2L12 2.5z"/>
+            <path d="M12 12l8.2-4.8M12 12v9.5M12 12L3.8 7.2"/>
+            <path d="M7.9 4.85l8.2 4.75"/>
           </svg>
         </button>
         <button class="capsule-btn" id="dotsBtn" aria-label="Ещё">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="5" cy="12" r="2.3"/>
-            <circle cx="12" cy="12" r="2.3"/>
-            <circle cx="19" cy="12" r="2.3"/>
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="4.8" cy="12" r="2.55"/>
+            <circle cx="12" cy="12" r="2.55"/>
+            <circle cx="19.2" cy="12" r="2.55"/>
           </svg>
         </button>
       </div>
@@ -1205,9 +1212,9 @@
 <div class="search-fab-wrap" id="searchFabWrap">
   <div class="search-pill" id="searchPill">
     <button class="search-btn" id="searchBtn" aria-label="Поиск">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round">
-        <circle cx="11" cy="11" r="7"/>
-        <path d="M21 21l-4.35-4.35"/>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="10.8" cy="10.8" r="7.2"/>
+        <path d="M21.2 21.2l-4.5-4.5"/>
       </svg>
     </button>
     <input type="text" class="search-input" id="searchInput" placeholder="Поиск карт и покупок...">
@@ -1220,22 +1227,22 @@
   <div class="detail-inner">
     <div class="detail-top">
       <button class="circle-btn" id="closeDetailBtn" aria-label="Назад">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 18l-6-6 6-6"/>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15.5 18.5l-6.5-6.5 6.5-6.5"/>
         </svg>
       </button>
 
       <div class="detail-capsule">
         <button class="detail-pill-btn" id="detailPlusTxBtn" aria-label="Добавить покупку">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
-            <path d="M12 5v14M5 12h14"/>
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round">
+            <path d="M12 4.5v15M4.5 12h15"/>
           </svg>
         </button>
         <button class="detail-pill-btn" id="detailDotsBtn" aria-label="Опции карты">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="5" cy="12" r="2.3"/>
-            <circle cx="12" cy="12" r="2.3"/>
-            <circle cx="19" cy="12" r="2.3"/>
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="4.8" cy="12" r="2.55"/>
+            <circle cx="12" cy="12" r="2.55"/>
+            <circle cx="19.2" cy="12" r="2.55"/>
           </svg>
         </button>
       </div>
@@ -1255,8 +1262,8 @@
   <div class="receipt-inner">
     <div class="receipt-top">
       <button class="circle-btn" id="closeReceiptBtn" aria-label="Назад к транзакциям">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 18l-6-6 6-6"/>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15.5 18.5l-6.5-6.5 6.5-6.5"/>
         </svg>
       </button>
     </div>
