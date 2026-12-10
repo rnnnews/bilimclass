@@ -31,30 +31,24 @@
 
       <rect width="1024" height="1024" rx="224" fill="url(#bgGrad)"/>
 
-      <!-- Top wallet rim -->
       <rect x="120" y="212" width="784" height="584" rx="68" fill="#e6e2d8"/>
 
-      <!-- Blue card -->
       <g filter="url(#cardShadow)">
         <rect x="144" y="246" width="736" height="240" rx="44" fill="#3a96db"/>
       </g>
 
-      <!-- Amber/Yellow card -->
       <g filter="url(#cardShadow)">
         <rect x="144" y="316" width="736" height="240" rx="44" fill="#f7b318"/>
       </g>
 
-      <!-- Green card -->
       <g filter="url(#cardShadow)">
         <rect x="144" y="386" width="736" height="240" rx="44" fill="#52c433"/>
       </g>
 
-      <!-- Coral/Red card -->
       <g filter="url(#cardShadow)">
         <rect x="144" y="456" width="736" height="240" rx="44" fill="#f0675c"/>
       </g>
 
-      <!-- Front wallet pocket with center scoop -->
       <g filter="url(#pocketShadow)">
         <path d="M 120 518
                  L 368 518
@@ -107,7 +101,7 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       const swCode = `
-        const CACHE = 'wallet-pwa-v7';
+        const CACHE = 'wallet-pwa-v8';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
           self.skipWaiting();
@@ -146,6 +140,7 @@
     --red: #ff453a;
     --blue: #0a84ff;
     --radius-card: 18px;
+    --ease-smooth: cubic-bezier(0.25, 0.85, 0.25, 1);
     --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -183,13 +178,13 @@
     min-height: 100vh;
     min-height: 100dvh;
     padding: 14px 16px calc(116px + env(safe-area-inset-bottom, 0px));
-    transition: transform 0.45s var(--ease-ios), opacity 0.35s var(--ease-ios), filter 0.35s var(--ease-ios);
+    transition: transform 0.52s var(--ease-smooth), opacity 0.42s var(--ease-smooth), filter 0.42s var(--ease-smooth);
   }
 
   .wallet-view.dimmed {
-    transform: scale(0.95);
-    opacity: 0;
-    filter: blur(6px);
+    transform: scale(0.965) translateY(-8px);
+    opacity: 0.25;
+    filter: blur(4px);
     pointer-events: none;
   }
 
@@ -234,11 +229,11 @@
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
-    transition: transform 0.22s var(--ease-spring), background 0.2s ease;
+    transition: transform 0.28s var(--ease-spring), background 0.2s ease;
   }
 
   .circle-btn:active {
-    transform: scale(0.88);
+    transform: scale(0.9);
     background: rgba(72, 72, 74, 0.65);
   }
 
@@ -267,11 +262,11 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.22s var(--ease-ios), transform 0.2s var(--ease-spring);
+    transition: background 0.24s var(--ease-smooth), transform 0.26s var(--ease-spring);
   }
 
   .capsule-btn:active {
-    transform: scale(0.88);
+    transform: scale(0.9);
     background: rgba(255, 255, 255, 0.14);
   }
 
@@ -282,7 +277,7 @@
     overflow: hidden;
     margin-bottom: 24px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-    transition: transform 0.48s var(--ease-ios), opacity 0.35s ease, max-height 0.48s var(--ease-ios), margin 0.48s var(--ease-ios);
+    transition: transform 0.5s var(--ease-smooth), opacity 0.35s ease, max-height 0.5s var(--ease-smooth), margin 0.5s var(--ease-smooth);
     max-height: 420px;
   }
 
@@ -290,7 +285,7 @@
     opacity: 0;
     max-height: 0;
     margin-bottom: 0;
-    transform: scale(0.94) translateY(-10px);
+    transform: scale(0.95) translateY(-8px);
     pointer-events: none;
   }
 
@@ -317,11 +312,11 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.2s var(--ease-spring), background 0.2s;
+    transition: transform 0.24s var(--ease-spring), background 0.2s;
   }
 
   .promo-close:active {
-    transform: scale(0.85);
+    transform: scale(0.86);
     background: rgba(118, 118, 128, 0.72);
   }
 
@@ -409,7 +404,7 @@
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.2s var(--ease-spring), background 0.2s;
+    transition: transform 0.24s var(--ease-spring), background 0.2s;
   }
 
   .promo-get:active {
@@ -427,7 +422,7 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    animation: fadeUp 0.4s var(--ease-ios);
+    animation: fadeUp 0.45s var(--ease-smooth);
   }
 
   .empty-box.hidden {
@@ -459,13 +454,13 @@
 
   .stack-label.visible {
     display: block;
-    animation: fadeUp 0.3s var(--ease-ios);
+    animation: fadeUp 0.35s var(--ease-smooth);
   }
 
   .card-stack {
     position: relative;
     width: 100%;
-    transition: height 0.55s var(--ease-ios);
+    transition: height 0.52s var(--ease-smooth);
   }
 
   .wallet-card {
@@ -479,11 +474,11 @@
     box-shadow: 0 -5px 18px rgba(0, 0, 0, 0.55), 0 14px 30px rgba(0, 0, 0, 0.55);
     cursor: pointer;
     will-change: transform, opacity;
-    transition: transform 0.58s var(--ease-ios), opacity 0.4s var(--ease-ios), box-shadow 0.45s var(--ease-ios);
+    transition: transform 0.55s var(--ease-smooth), opacity 0.38s var(--ease-smooth), box-shadow 0.42s var(--ease-smooth);
   }
 
   .wallet-card:active {
-    transform: scale(0.985) !important;
+    transform: translate3d(var(--stack-y, 0px)) scale(0.985);
   }
 
   .wallet-card.entering {
@@ -493,7 +488,7 @@
   @keyframes cardEnter {
     0% {
       opacity: 0;
-      transform: translateY(36px) scale(0.92);
+      transform: translateY(32px) scale(0.94);
     }
     100% {
       opacity: 1;
@@ -526,13 +521,32 @@
     pointer-events: none;
   }
 
+  /* Flying Card Clone for Smooth Stack-to-Top Glide */
+  .flying-card {
+    position: fixed;
+    z-index: 58;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    pointer-events: none;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
+    will-change: transform, border-radius, box-shadow;
+    transition: transform 0.54s var(--ease-smooth), box-shadow 0.54s var(--ease-smooth);
+  }
+
+  .flying-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   /* Bottom Search Button */
   .search-fab-wrap {
     position: fixed;
     right: 20px;
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     z-index: 35;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.28s var(--ease-smooth), transform 0.35s var(--ease-smooth);
   }
 
   .search-pill {
@@ -547,7 +561,7 @@
     display: flex;
     align-items: center;
     padding: 0 14px;
-    transition: width 0.42s var(--ease-ios), background 0.25s ease;
+    transition: width 0.44s var(--ease-smooth), background 0.25s ease;
     overflow: hidden;
   }
 
@@ -612,14 +626,12 @@
     overflow-y: auto;
     padding: 14px 16px calc(110px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
-    transform: translateY(28px) scale(0.98);
     pointer-events: none;
-    transition: transform 0.48s var(--ease-ios), opacity 0.35s var(--ease-ios);
+    transition: opacity 0.34s var(--ease-smooth);
   }
 
   .detail-view.open {
     opacity: 1;
-    transform: translateY(0) scale(1);
     pointer-events: auto;
   }
 
@@ -633,6 +645,14 @@
     align-items: center;
     justify-content: space-between;
     padding: 6px 2px 20px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.36s var(--ease-smooth) 0.1s, transform 0.45s var(--ease-smooth) 0.1s;
+  }
+
+  .detail-view.open .detail-top {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .detail-capsule {
@@ -659,11 +679,11 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.2s var(--ease-spring), background 0.2s;
+    transition: transform 0.26s var(--ease-spring), background 0.2s;
   }
 
   .detail-pill-btn:active {
-    transform: scale(0.88);
+    transform: scale(0.9);
     background: rgba(255, 255, 255, 0.14);
   }
 
@@ -675,6 +695,11 @@
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
     margin-bottom: 30px;
     position: relative;
+    transition: opacity 0.22s ease;
+  }
+
+  .detail-card-wrap.glide-sync {
+    opacity: 0;
   }
 
   .detail-card-wrap img {
@@ -682,6 +707,17 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .detail-tx-area {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.4s var(--ease-smooth) 0.12s, transform 0.5s var(--ease-smooth) 0.12s;
+  }
+
+  .detail-view.open .detail-tx-area {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .tx-section-title {
@@ -707,7 +743,7 @@
     gap: 12px;
     border-bottom: 1px solid var(--separator);
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: background 0.18s ease, transform 0.22s var(--ease-spring);
   }
 
   .tx-item:last-child {
@@ -716,6 +752,7 @@
 
   .tx-item:active {
     background: var(--surface-2);
+    transform: scale(0.99);
   }
 
   .tx-merchant {
@@ -785,14 +822,14 @@
     overflow-y: auto;
     padding: 14px 16px calc(64px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
-    transform: translateX(36px);
+    transform: translate3d(28px, 0, 0);
     pointer-events: none;
-    transition: transform 0.42s var(--ease-ios), opacity 0.3s var(--ease-ios);
+    transition: transform 0.44s var(--ease-smooth), opacity 0.32s var(--ease-smooth);
   }
 
   .receipt-view.open {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
     pointer-events: auto;
   }
 
@@ -940,10 +977,10 @@
     z-index: 85;
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
     transform-origin: top right;
-    transform: scale(0.86) translateY(-6px);
+    transform: scale(0.9) translateY(-4px);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.34s var(--ease-spring), opacity 0.22s ease;
+    transition: transform 0.36s var(--ease-smooth), opacity 0.22s ease;
   }
 
   .popover.open {
@@ -987,7 +1024,7 @@
     position: fixed;
     left: 50%;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    transform: translate(-50%, 120%);
+    transform: translate(-50%, 110%);
     width: min(412px, calc(100vw - 24px));
     background: #1c1c1e;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -995,7 +1032,7 @@
     padding: 18px;
     z-index: 95;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    transition: transform 0.42s var(--ease-ios);
+    transition: transform 0.46s var(--ease-smooth);
   }
 
   .modal-sheet.open {
@@ -1050,7 +1087,7 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.18s var(--ease-spring);
+    transition: transform 0.22s var(--ease-spring);
   }
 
   .sheet-btn:active {
@@ -1072,7 +1109,7 @@
     position: fixed;
     top: calc(18px + env(safe-area-inset-top, 0px));
     left: 50%;
-    transform: translateX(-50%) translateY(-24px);
+    transform: translateX(-50%) translateY(-20px);
     background: rgba(58, 58, 60, 0.95);
     backdrop-filter: blur(20px);
     color: #fff;
@@ -1083,7 +1120,7 @@
     opacity: 0;
     pointer-events: none;
     z-index: 105;
-    transition: transform 0.36s var(--ease-spring), opacity 0.24s ease;
+    transition: transform 0.4s var(--ease-smooth), opacity 0.26s ease;
   }
 
   .toast.show {
@@ -1252,8 +1289,10 @@
       <img id="detailCardImg" src="" alt="Card">
     </div>
 
-    <div class="tx-section-title">Latest Transactions</div>
-    <div class="tx-box" id="txList"></div>
+    <div class="detail-tx-area">
+      <div class="tx-section-title">Latest Transactions</div>
+      <div class="tx-box" id="txList"></div>
+    </div>
   </div>
 </div>
 
@@ -1370,6 +1409,8 @@
   let selectedTxId = null;
   let searchQuery = '';
   let popoverMode = null;
+  let isAnimatingCard = false;
+  let lastSourceEl = null;
 
   const photoInput = document.getElementById('photoInput');
   const toastEl = document.getElementById('toast');
@@ -1399,6 +1440,7 @@
   const closeDetailBtn = document.getElementById('closeDetailBtn');
   const detailPlusTxBtn = document.getElementById('detailPlusTxBtn');
   const detailDotsBtn = document.getElementById('detailDotsBtn');
+  const detailCardWrap = document.getElementById('detailCardWrap');
   const detailCardImg = document.getElementById('detailCardImg');
   const txList = document.getElementById('txList');
 
@@ -1532,6 +1574,7 @@
       const el = document.createElement('div');
       el.className = 'wallet-card' + (newIds.has(card.id) ? ' entering' : '');
       el.style.zIndex = String(list.length - i);
+      el.style.setProperty('--stack-y', `${i * step}px`);
       el.style.transform = `translate3d(0, ${i * step}px, 0)`;
 
       const img = document.createElement('img');
@@ -1539,33 +1582,115 @@
       img.alt = card.name;
       el.appendChild(img);
 
-      el.addEventListener('click', () => openCardDetail(card.id));
+      el.addEventListener('click', () => openCardDetail(card.id, el));
       cardStack.appendChild(el);
     });
   }
 
-  function openCardDetail(cardId) {
+  function glideCard(src, fromRect, toRect, onDone) {
+    const flyer = document.createElement('div');
+    flyer.className = 'flying-card';
+    flyer.style.left = `${fromRect.left}px`;
+    flyer.style.top = `${fromRect.top}px`;
+    flyer.style.width = `${fromRect.width}px`;
+    flyer.style.height = `${fromRect.height}px`;
+    flyer.style.transform = 'translate3d(0, 0, 0) scale(1)';
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    flyer.appendChild(img);
+    document.body.appendChild(flyer);
+
+    const dx = toRect.left - fromRect.left;
+    const dy = toRect.top - fromRect.top;
+    const sx = toRect.width / fromRect.width;
+    const sy = toRect.height / fromRect.height;
+
+    flyer.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+      flyer.style.transformOrigin = 'top left';
+    });
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      flyer.remove();
+      if (onDone) onDone();
+    };
+
+    flyer.addEventListener('transitionend', finish, { once: true });
+    setTimeout(finish, 600);
+  }
+
+  function openCardDetail(cardId, sourceEl = null) {
+    if (isAnimatingCard) return;
     const card = cards.find(c => c.id === cardId);
     if (!card) return;
+
+    isAnimatingCard = true;
     selectedCardId = cardId;
+    lastSourceEl = sourceEl;
     detailCardImg.src = card.src;
     renderTransactions(card);
+
+    const fromRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
+
+    detailCardWrap.classList.add('glide-sync');
+    detailView.scrollTop = 0;
+    detailView.classList.add('open');
 
     walletView.classList.add('dimmed');
     searchFabWrap.style.opacity = '0';
     searchFabWrap.style.pointerEvents = 'none';
-    detailView.classList.add('open');
-    detailView.scrollTop = 0;
+
+    requestAnimationFrame(() => {
+      const toRect = detailCardWrap.getBoundingClientRect();
+      if (fromRect && fromRect.width > 0 && toRect.width > 0) {
+        glideCard(card.src, fromRect, toRect, () => {
+          detailCardWrap.classList.remove('glide-sync');
+          isAnimatingCard = false;
+        });
+      } else {
+        detailCardWrap.classList.remove('glide-sync');
+        isAnimatingCard = false;
+      }
+    });
   }
 
   function closeCardDetail() {
+    if (isAnimatingCard) return;
     closePopover();
-    detailView.classList.remove('open');
+    isAnimatingCard = true;
+
+    const fromRect = detailCardWrap.getBoundingClientRect();
+    const targetCardEl = lastSourceEl && lastSourceEl.isConnected
+      ? lastSourceEl
+      : cardStack.querySelector('.wallet-card');
+    const toRect = targetCardEl ? targetCardEl.getBoundingClientRect() : null;
+
     walletView.classList.remove('dimmed');
     searchFabWrap.style.opacity = '1';
     searchFabWrap.style.pointerEvents = 'auto';
-    selectedCardId = null;
-    renderStack();
+
+    if (fromRect.width > 0 && toRect && toRect.width > 0) {
+      detailCardWrap.classList.add('glide-sync');
+      detailView.classList.remove('open');
+
+      glideCard(detailCardImg.src, fromRect, toRect, () => {
+        detailCardWrap.classList.remove('glide-sync');
+        selectedCardId = null;
+        lastSourceEl = null;
+        isAnimatingCard = false;
+      });
+    } else {
+      detailView.classList.remove('open');
+      selectedCardId = null;
+      lastSourceEl = null;
+      isAnimatingCard = false;
+    }
   }
 
   function formatMoney(currency, amount) {
@@ -1730,7 +1855,7 @@
         const id = selectedCardId;
         closePopover();
         closeCardDetail();
-        deleteCardById(id);
+        setTimeout(() => deleteCardById(id), 220);
       }, true);
     }
 
