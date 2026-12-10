@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#1e1e1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -11,7 +11,67 @@
 <title>Wallet</title>
 <script>
   (() => {
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#000000"/><rect x="88" y="138" width="336" height="236" rx="34" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="10"/><rect x="116" y="178" width="280" height="44" rx="10" fill="#2c2c2e"/><circle cx="352" cy="312" r="24" fill="#ff9f0a" opacity="0.9"/><circle cx="326" cy="312" r="24" fill="#ff453a" opacity="0.85"/></svg>`;
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#222222"/>
+          <stop offset="100%" stop-color="#191919"/>
+        </linearGradient>
+        <linearGradient id="pocketGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ece9df"/>
+          <stop offset="100%" stop-color="#dedad0"/>
+        </linearGradient>
+        <filter id="cardShadow" x="-10%" y="-25%" width="120%" height="160%">
+          <feDropShadow dx="0" dy="-6" stdDeviation="7" flood-color="#000000" flood-opacity="0.24"/>
+        </filter>
+        <filter id="pocketShadow" x="-10%" y="-15%" width="120%" height="140%">
+          <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+        </filter>
+      </defs>
+
+      <rect width="1024" height="1024" rx="224" fill="url(#bgGrad)"/>
+
+      <!-- Top wallet rim -->
+      <rect x="120" y="212" width="784" height="584" rx="68" fill="#e6e2d8"/>
+
+      <!-- Blue card -->
+      <g filter="url(#cardShadow)">
+        <rect x="144" y="246" width="736" height="240" rx="44" fill="#3a96db"/>
+      </g>
+
+      <!-- Amber/Yellow card -->
+      <g filter="url(#cardShadow)">
+        <rect x="144" y="316" width="736" height="240" rx="44" fill="#f7b318"/>
+      </g>
+
+      <!-- Green card -->
+      <g filter="url(#cardShadow)">
+        <rect x="144" y="386" width="736" height="240" rx="44" fill="#52c433"/>
+      </g>
+
+      <!-- Coral/Red card -->
+      <g filter="url(#cardShadow)">
+        <rect x="144" y="456" width="736" height="240" rx="44" fill="#f0675c"/>
+      </g>
+
+      <!-- Front wallet pocket with center scoop -->
+      <g filter="url(#pocketShadow)">
+        <path d="M 120 518
+                 L 368 518
+                 C 412 518, 434 594, 512 594
+                 C 590 594, 612 518, 656 518
+                 L 904 518
+                 L 904 728
+                 C 904 765.5, 873.5 796, 836 796
+                 L 188 796
+                 C 150.5 796, 120 765.5, 120 728 Z"
+              fill="url(#pocketGrad)"/>
+        <!-- Subtle top lip highlight -->
+        <path d="M 122 520 L 368 520 C 412 520, 434 596, 512 596 C 590 596, 612 520, 656 520 L 902 520"
+              fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3"/>
+      </g>
+    </svg>`;
+
     const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
     const appleLink = document.createElement('link');
@@ -19,16 +79,21 @@
     appleLink.href = iconUrl;
     document.head.appendChild(appleLink);
 
+    const shortcutLink = document.createElement('link');
+    shortcutLink.rel = 'shortcut icon';
+    shortcutLink.href = iconUrl;
+    document.head.appendChild(shortcutLink);
+
     const manifest = {
       name: 'Wallet',
       short_name: 'Wallet',
       start_url: './',
       scope: './',
       display: 'standalone',
-      background_color: '#000000',
-      theme_color: '#000000',
+      background_color: '#1c1c1c',
+      theme_color: '#1e1e1e',
       icons: [
-        { src: iconUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }
+        { src: iconUrl, sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any maskable' }
       ]
     };
 
@@ -43,7 +108,7 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       const swCode = `
-        const CACHE = 'wallet-pwa-v3';
+        const CACHE = 'wallet-pwa-v5';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
           self.skipWaiting();
@@ -75,7 +140,7 @@
     --bg: #000000;
     --surface: #1c1c1e;
     --surface-2: #2c2c2e;
-    --surface-pill: rgba(44, 44, 46, 0.78);
+    --surface-pill: rgba(44, 44, 46, 0.82);
     --text: #ffffff;
     --text-muted: rgba(235, 235, 245, 0.56);
     --separator: rgba(255, 255, 255, 0.11);
@@ -145,12 +210,12 @@
   .header-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
 
   .circle-btn {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: var(--surface-pill);
@@ -161,7 +226,7 @@
     cursor: pointer;
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     transition: transform 0.22s var(--ease-spring), background 0.2s ease;
   }
 
@@ -171,22 +236,22 @@
   }
 
   .capsule {
-    height: 48px;
+    height: 56px;
     border-radius: 999px;
     background: var(--surface-pill);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     display: flex;
     align-items: center;
-    padding: 4px;
-    gap: 4px;
+    padding: 4px 6px;
+    gap: 6px;
   }
 
   .capsule-btn {
-    width: 52px;
-    height: 40px;
+    width: 62px;
+    height: 48px;
     border-radius: 999px;
     border: none;
     background: transparent;
@@ -464,8 +529,8 @@
   }
 
   .search-pill {
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
     border-radius: 999px;
     background: rgba(44, 44, 46, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -564,7 +629,7 @@
   }
 
   .detail-capsule {
-    height: 48px;
+    height: 56px;
     border-radius: 999px;
     background: var(--surface-pill);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -572,13 +637,13 @@
     -webkit-backdrop-filter: blur(24px);
     display: flex;
     align-items: center;
-    padding: 4px;
-    gap: 4px;
+    padding: 4px 6px;
+    gap: 6px;
   }
 
   .detail-pill-btn {
-    width: 46px;
-    height: 40px;
+    width: 56px;
+    height: 48px;
     border-radius: 999px;
     border: none;
     background: transparent;
@@ -704,7 +769,7 @@
     font-size: 14px;
   }
 
-  /* Transaction Receipt / Detail Sheet (like Screenshot 1) */
+  /* Transaction Receipt / Detail Sheet */
   .receipt-view {
     position: fixed;
     inset: 0;
@@ -856,7 +921,7 @@
 
   .popover {
     position: fixed;
-    top: 68px;
+    top: 76px;
     right: 16px;
     width: 248px;
     background: rgba(44, 44, 46, 0.95);
@@ -1036,24 +1101,24 @@
 
     <div class="header-right">
       <button class="circle-btn" id="plusBtn" aria-label="Меню добавления и управления">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
           <path d="M12 5v14M5 12h14"/>
         </svg>
       </button>
 
       <div class="capsule">
         <button class="capsule-btn" id="cubeBtn" aria-label="Собрать стопку">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round">
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
             <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
             <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
             <path d="M8 5.25l8 4.5"/>
           </svg>
         </button>
         <button class="capsule-btn" id="dotsBtn" aria-label="Ещё">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="5" cy="12" r="2.1"/>
-            <circle cx="12" cy="12" r="2.1"/>
-            <circle cx="19" cy="12" r="2.1"/>
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="5" cy="12" r="2.3"/>
+            <circle cx="12" cy="12" r="2.3"/>
+            <circle cx="19" cy="12" r="2.3"/>
           </svg>
         </button>
       </div>
@@ -1140,7 +1205,7 @@
 <div class="search-fab-wrap" id="searchFabWrap">
   <div class="search-pill" id="searchPill">
     <button class="search-btn" id="searchBtn" aria-label="Поиск">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round">
         <circle cx="11" cy="11" r="7"/>
         <path d="M21 21l-4.35-4.35"/>
       </svg>
@@ -1155,22 +1220,22 @@
   <div class="detail-inner">
     <div class="detail-top">
       <button class="circle-btn" id="closeDetailBtn" aria-label="Назад">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 18l-6-6 6-6"/>
         </svg>
       </button>
 
       <div class="detail-capsule">
         <button class="detail-pill-btn" id="detailPlusTxBtn" aria-label="Добавить покупку">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
             <path d="M12 5v14M5 12h14"/>
           </svg>
         </button>
         <button class="detail-pill-btn" id="detailDotsBtn" aria-label="Опции карты">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="5" cy="12" r="2.1"/>
-            <circle cx="12" cy="12" r="2.1"/>
-            <circle cx="19" cy="12" r="2.1"/>
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="5" cy="12" r="2.3"/>
+            <circle cx="12" cy="12" r="2.3"/>
+            <circle cx="19" cy="12" r="2.3"/>
           </svg>
         </button>
       </div>
@@ -1185,12 +1250,12 @@
   </div>
 </div>
 
-<!-- Transaction Detail Screen (like Screenshot 1) -->
+<!-- Transaction Detail Screen -->
 <div class="receipt-view" id="receiptView">
   <div class="receipt-inner">
     <div class="receipt-top">
       <button class="circle-btn" id="closeReceiptBtn" aria-label="Назад к транзакциям">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 18l-6-6 6-6"/>
         </svg>
       </button>
