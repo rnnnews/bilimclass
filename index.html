@@ -101,7 +101,7 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       const swCode = `
-        const CACHE = 'wallet-pwa-v8';
+        const CACHE = 'wallet-pwa-v10';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
           self.skipWaiting();
@@ -133,15 +133,14 @@
     --bg: #000000;
     --surface: #1c1c1e;
     --surface-2: #2c2c2e;
-    --surface-pill: rgba(44, 44, 46, 0.78);
+    --surface-pill: rgba(44, 44, 46, 0.85);
     --text: #ffffff;
     --text-muted: rgba(235, 235, 245, 0.56);
     --separator: rgba(255, 255, 255, 0.11);
     --red: #ff453a;
     --blue: #0a84ff;
     --radius-card: 18px;
-    --ease-smooth: cubic-bezier(0.25, 0.85, 0.25, 1);
-    --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-smooth: cubic-bezier(0.22, 0.86, 0.25, 1);
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -178,13 +177,13 @@
     min-height: 100vh;
     min-height: 100dvh;
     padding: 14px 16px calc(116px + env(safe-area-inset-bottom, 0px));
-    transition: transform 0.52s var(--ease-smooth), opacity 0.42s var(--ease-smooth), filter 0.42s var(--ease-smooth);
+    transition: transform 0.42s var(--ease-smooth), opacity 0.32s var(--ease-smooth);
+    will-change: transform, opacity;
   }
 
   .wallet-view.dimmed {
-    transform: scale(0.965) translateY(-8px);
-    opacity: 0.25;
-    filter: blur(4px);
+    transform: translate3d(0, -10px, 0) scale(0.97);
+    opacity: 0;
     pointer-events: none;
   }
 
@@ -226,10 +225,10 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
-    transition: transform 0.28s var(--ease-spring), background 0.2s ease;
+    transition: transform 0.24s var(--ease-spring), background 0.2s ease;
   }
 
   .circle-btn:active {
@@ -242,8 +241,8 @@
     border-radius: 999px;
     background: var(--surface-pill);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
@@ -262,7 +261,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.24s var(--ease-smooth), transform 0.26s var(--ease-spring);
+    transition: background 0.22s var(--ease-smooth), transform 0.24s var(--ease-spring);
   }
 
   .capsule-btn:active {
@@ -277,7 +276,7 @@
     overflow: hidden;
     margin-bottom: 24px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-    transition: transform 0.5s var(--ease-smooth), opacity 0.35s ease, max-height 0.5s var(--ease-smooth), margin 0.5s var(--ease-smooth);
+    transition: transform 0.45s var(--ease-smooth), opacity 0.3s ease, max-height 0.45s var(--ease-smooth), margin 0.45s var(--ease-smooth);
     max-height: 420px;
   }
 
@@ -312,7 +311,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.24s var(--ease-spring), background 0.2s;
+    transition: transform 0.22s var(--ease-spring), background 0.2s;
   }
 
   .promo-close:active {
@@ -338,14 +337,7 @@
     justify-content: center;
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
     position: relative;
-    transition: transform 0.55s var(--ease-spring);
-  }
-
-  .promo-card:hover .ticket:nth-child(odd) {
-    transform: rotate(-4deg) translateY(-2px);
-  }
-  .promo-card:hover .ticket:nth-child(even) {
-    transform: rotate(4deg) translateY(2px);
+    transition: transform 0.45s var(--ease-spring);
   }
 
   .t-music { background: #ff5a67; transform: rotate(-6deg); }
@@ -404,7 +396,7 @@
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.24s var(--ease-spring), background 0.2s;
+    transition: transform 0.22s var(--ease-spring), background 0.2s;
   }
 
   .promo-get:active {
@@ -422,7 +414,7 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    animation: fadeUp 0.45s var(--ease-smooth);
+    animation: fadeUp 0.4s var(--ease-smooth);
   }
 
   .empty-box.hidden {
@@ -454,13 +446,13 @@
 
   .stack-label.visible {
     display: block;
-    animation: fadeUp 0.35s var(--ease-smooth);
+    animation: fadeUp 0.3s var(--ease-smooth);
   }
 
   .card-stack {
     position: relative;
     width: 100%;
-    transition: height 0.52s var(--ease-smooth);
+    transition: height 0.45s var(--ease-smooth);
   }
 
   .wallet-card {
@@ -474,21 +466,21 @@
     box-shadow: 0 -5px 18px rgba(0, 0, 0, 0.55), 0 14px 30px rgba(0, 0, 0, 0.55);
     cursor: pointer;
     will-change: transform, opacity;
-    transition: transform 0.55s var(--ease-smooth), opacity 0.38s var(--ease-smooth), box-shadow 0.42s var(--ease-smooth);
+    transition: transform 0.46s var(--ease-smooth), opacity 0.32s var(--ease-smooth);
   }
 
   .wallet-card:active {
-    transform: translate3d(var(--stack-y, 0px)) scale(0.985);
+    transform: translate3d(0, var(--stack-y, 0px), 0) scale(0.985);
   }
 
   .wallet-card.entering {
-    animation: cardEnter 0.52s var(--ease-spring) forwards;
+    animation: cardEnter 0.46s var(--ease-spring) forwards;
   }
 
   @keyframes cardEnter {
     0% {
       opacity: 0;
-      transform: translateY(32px) scale(0.94);
+      transform: translateY(24px) scale(0.95);
     }
     100% {
       opacity: 1;
@@ -496,7 +488,7 @@
   }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -521,16 +513,17 @@
     pointer-events: none;
   }
 
-  /* Flying Card Clone for Smooth Stack-to-Top Glide */
+  /* Flying Card Clone */
   .flying-card {
     position: fixed;
-    z-index: 58;
+    z-index: 60;
     border-radius: var(--radius-card);
     overflow: hidden;
     pointer-events: none;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
-    will-change: transform, border-radius, box-shadow;
-    transition: transform 0.54s var(--ease-smooth), box-shadow 0.54s var(--ease-smooth);
+    background: #1c1c1e;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
+    will-change: transform;
+    transition: transform 0.44s var(--ease-smooth);
   }
 
   .flying-card img {
@@ -546,22 +539,23 @@
     right: 20px;
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     z-index: 35;
-    transition: opacity 0.28s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    transition: opacity 0.24s var(--ease-smooth);
+    will-change: opacity;
   }
 
   .search-pill {
     width: 52px;
     height: 52px;
     border-radius: 999px;
-    background: rgba(44, 44, 46, 0.85);
+    background: rgba(44, 44, 46, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: center;
     padding: 0 14px;
-    transition: width 0.44s var(--ease-smooth), background 0.25s ease;
+    transition: width 0.38s var(--ease-smooth), background 0.25s ease;
     overflow: hidden;
   }
 
@@ -591,7 +585,7 @@
     margin-left: 8px;
     opacity: 0;
     width: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.2s ease;
   }
 
   .search-pill.open .search-input {
@@ -620,24 +614,31 @@
   /* Card Detail View (Card + Latest Transactions) */
   .detail-view {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background: #000000;
     z-index: 50;
     overflow-y: auto;
     padding: 14px 16px calc(110px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.34s var(--ease-smooth);
+    transition: opacity 0.28s var(--ease-smooth), visibility 0s linear 0.28s;
   }
 
   .detail-view.open {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
+    transition: opacity 0.28s var(--ease-smooth), visibility 0s linear 0s;
   }
 
   .detail-inner {
     max-width: 440px;
     margin: 0 auto;
+    background: #000000;
   }
 
   .detail-top {
@@ -646,13 +647,13 @@
     justify-content: space-between;
     padding: 6px 2px 20px;
     opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.36s var(--ease-smooth) 0.1s, transform 0.45s var(--ease-smooth) 0.1s;
+    transform: translate3d(0, -8px, 0);
+    transition: opacity 0.3s var(--ease-smooth) 0.08s, transform 0.36s var(--ease-smooth) 0.08s;
   }
 
   .detail-view.open .detail-top {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 
   .detail-capsule {
@@ -660,8 +661,8 @@
     border-radius: 999px;
     background: var(--surface-pill);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     display: flex;
     align-items: center;
     padding: 4px;
@@ -679,7 +680,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.26s var(--ease-spring), background 0.2s;
+    transition: transform 0.22s var(--ease-spring), background 0.2s;
   }
 
   .detail-pill-btn:active {
@@ -692,14 +693,14 @@
     aspect-ratio: 1.586 / 1;
     border-radius: var(--radius-card);
     overflow: hidden;
+    background: #1c1c1e;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
     margin-bottom: 30px;
     position: relative;
-    transition: opacity 0.22s ease;
   }
 
-  .detail-card-wrap.glide-sync {
-    opacity: 0;
+  .detail-card-wrap.glide-hidden {
+    visibility: hidden;
   }
 
   .detail-card-wrap img {
@@ -711,13 +712,13 @@
 
   .detail-tx-area {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.4s var(--ease-smooth) 0.12s, transform 0.5s var(--ease-smooth) 0.12s;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.32s var(--ease-smooth) 0.1s, transform 0.4s var(--ease-smooth) 0.1s;
   }
 
   .detail-view.open .detail-tx-area {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 
   .tx-section-title {
@@ -743,7 +744,7 @@
     gap: 12px;
     border-bottom: 1px solid var(--separator);
     cursor: pointer;
-    transition: background 0.18s ease, transform 0.22s var(--ease-spring);
+    transition: background 0.15s ease;
   }
 
   .tx-item:last-child {
@@ -752,7 +753,6 @@
 
   .tx-item:active {
     background: var(--surface-2);
-    transform: scale(0.99);
   }
 
   .tx-merchant {
@@ -816,26 +816,33 @@
   /* Transaction Receipt / Detail Sheet */
   .receipt-view {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background: #000000;
     z-index: 65;
     overflow-y: auto;
     padding: 14px 16px calc(64px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
-    transform: translate3d(28px, 0, 0);
+    visibility: hidden;
+    transform: translate3d(24px, 0, 0);
     pointer-events: none;
-    transition: transform 0.44s var(--ease-smooth), opacity 0.32s var(--ease-smooth);
+    transition: transform 0.36s var(--ease-smooth), opacity 0.26s var(--ease-smooth), visibility 0s linear 0.36s;
   }
 
   .receipt-view.open {
     opacity: 1;
+    visibility: visible;
     transform: translate3d(0, 0, 0);
     pointer-events: auto;
+    transition: transform 0.36s var(--ease-smooth), opacity 0.26s var(--ease-smooth), visibility 0s linear 0s;
   }
 
   .receipt-inner {
     max-width: 440px;
     margin: 0 auto;
+    background: #000000;
   }
 
   .receipt-top {
@@ -955,7 +962,7 @@
     background: rgba(0, 0, 0, 0.42);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.22s ease;
   }
 
   .backdrop.open {
@@ -968,23 +975,23 @@
     top: 68px;
     right: 16px;
     width: 248px;
-    background: rgba(44, 44, 46, 0.95);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
+    background: rgba(44, 44, 46, 0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 16px;
     padding: 6px;
     z-index: 85;
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
     transform-origin: top right;
-    transform: scale(0.9) translateY(-4px);
+    transform: translate3d(0, -4px, 0) scale(0.92);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.36s var(--ease-smooth), opacity 0.22s ease;
+    transition: transform 0.3s var(--ease-smooth), opacity 0.2s ease;
   }
 
   .popover.open {
-    transform: scale(1) translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
     opacity: 1;
     pointer-events: auto;
   }
@@ -1024,7 +1031,7 @@
     position: fixed;
     left: 50%;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    transform: translate(-50%, 110%);
+    transform: translate3d(-50%, 110%, 0);
     width: min(412px, calc(100vw - 24px));
     background: #1c1c1e;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1032,11 +1039,12 @@
     padding: 18px;
     z-index: 95;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    transition: transform 0.46s var(--ease-smooth);
+    transition: transform 0.4s var(--ease-smooth);
+    will-change: transform;
   }
 
   .modal-sheet.open {
-    transform: translate(-50%, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 
   .sheet-title {
@@ -1087,7 +1095,7 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.22s var(--ease-spring);
+    transition: transform 0.2s var(--ease-spring);
   }
 
   .sheet-btn:active {
@@ -1109,7 +1117,7 @@
     position: fixed;
     top: calc(18px + env(safe-area-inset-top, 0px));
     left: 50%;
-    transform: translateX(-50%) translateY(-20px);
+    transform: translate3d(-50%, -20px, 0);
     background: rgba(58, 58, 60, 0.95);
     backdrop-filter: blur(20px);
     color: #fff;
@@ -1120,12 +1128,12 @@
     opacity: 0;
     pointer-events: none;
     z-index: 105;
-    transition: transform 0.4s var(--ease-smooth), opacity 0.26s ease;
+    transition: transform 0.35s var(--ease-smooth), opacity 0.24s ease;
   }
 
   .toast.show {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translate3d(-50%, 0, 0);
   }
 
   input[type="file"] {
@@ -1594,7 +1602,8 @@
     flyer.style.top = `${fromRect.top}px`;
     flyer.style.width = `${fromRect.width}px`;
     flyer.style.height = `${fromRect.height}px`;
-    flyer.style.transform = 'translate3d(0, 0, 0) scale(1)';
+    flyer.style.transformOrigin = '0 0';
+    flyer.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
 
     const img = document.createElement('img');
     img.src = src;
@@ -1610,7 +1619,6 @@
     flyer.getBoundingClientRect();
     requestAnimationFrame(() => {
       flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
-      flyer.style.transformOrigin = 'top left';
     });
 
     let finished = false;
@@ -1622,7 +1630,7 @@
     };
 
     flyer.addEventListener('transitionend', finish, { once: true });
-    setTimeout(finish, 600);
+    setTimeout(finish, 480);
   }
 
   function openCardDetail(cardId, sourceEl = null) {
@@ -1638,7 +1646,7 @@
 
     const fromRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
 
-    detailCardWrap.classList.add('glide-sync');
+    detailCardWrap.classList.add('glide-hidden');
     detailView.scrollTop = 0;
     detailView.classList.add('open');
 
@@ -1650,11 +1658,11 @@
       const toRect = detailCardWrap.getBoundingClientRect();
       if (fromRect && fromRect.width > 0 && toRect.width > 0) {
         glideCard(card.src, fromRect, toRect, () => {
-          detailCardWrap.classList.remove('glide-sync');
+          detailCardWrap.classList.remove('glide-hidden');
           isAnimatingCard = false;
         });
       } else {
-        detailCardWrap.classList.remove('glide-sync');
+        detailCardWrap.classList.remove('glide-hidden');
         isAnimatingCard = false;
       }
     });
@@ -1676,11 +1684,11 @@
     searchFabWrap.style.pointerEvents = 'auto';
 
     if (fromRect.width > 0 && toRect && toRect.width > 0) {
-      detailCardWrap.classList.add('glide-sync');
+      detailCardWrap.classList.add('glide-hidden');
       detailView.classList.remove('open');
 
       glideCard(detailCardImg.src, fromRect, toRect, () => {
-        detailCardWrap.classList.remove('glide-sync');
+        detailCardWrap.classList.remove('glide-hidden');
         selectedCardId = null;
         lastSourceEl = null;
         isAnimatingCard = false;
