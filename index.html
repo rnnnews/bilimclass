@@ -2,8 +2,74 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Wallet">
 <title>Wallet</title>
+<script>
+  (() => {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#000000"/><rect x="88" y="138" width="336" height="236" rx="34" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="10"/><rect x="116" y="178" width="280" height="44" rx="10" fill="#2c2c2e"/><circle cx="352" cy="312" r="24" fill="#ff9f0a" opacity="0.9"/><circle cx="326" cy="312" r="24" fill="#ff453a" opacity="0.85"/></svg>`;
+    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+    const appleLink = document.createElement('link');
+    appleLink.rel = 'apple-touch-icon';
+    appleLink.href = iconUrl;
+    document.head.appendChild(appleLink);
+
+    const manifest = {
+      name: 'Wallet',
+      short_name: 'Wallet',
+      start_url: './',
+      scope: './',
+      display: 'standalone',
+      background_color: '#000000',
+      theme_color: '#000000',
+      icons: [
+        { src: iconUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+
+    try {
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(blob);
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = manifestUrl;
+      document.head.appendChild(manifestLink);
+    } catch (_) {}
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      const swCode = `
+        const CACHE = 'wallet-pwa-v2';
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(self.clients.claim());
+        });
+        self.addEventListener('fetch', e => {
+          if (e.request.method !== 'GET') return;
+          e.respondWith(
+            caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+              const copy = res.clone();
+              caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+              return res;
+            }).catch(() => cached))
+          );
+        });
+      `;
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (_) {}
+    }
+  })();
+</script>
 <style>
   :root {
     --bg: #000000;
@@ -14,6 +80,7 @@
     --text-muted: rgba(235, 235, 245, 0.58);
     --separator: rgba(255, 255, 255, 0.12);
     --red: #ff453a;
+    --blue: #0a84ff;
     --radius-card: 18px;
     --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,6 +99,7 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
@@ -41,7 +109,8 @@
     max-width: 440px;
     margin: 0 auto;
     min-height: 100vh;
-    padding: 14px 16px 110px;
+    min-height: 100dvh;
+    padding: 14px 16px calc(110px + env(safe-area-inset-bottom, 0px));
     transition: transform 0.45s var(--ease-ios), opacity 0.35s var(--ease-ios), filter 0.35s var(--ease-ios);
   }
 
@@ -101,7 +170,7 @@
     background: rgba(99, 99, 102, 0.55);
   }
 
-  /* Capsule with Cube + ••• */
+  /* Capsule with Cube + ••• (no white glow) */
   .capsule {
     height: 38px;
     border-radius: 999px;
@@ -127,17 +196,12 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.25s var(--ease-ios), color 0.25s ease, transform 0.2s var(--ease-spring), box-shadow 0.25s ease;
-  }
-
-  .capsule-btn.active-pill {
-    background: rgba(255, 255, 255, 0.92);
-    color: #000000;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: background 0.22s var(--ease-ios), transform 0.2s var(--ease-spring);
   }
 
   .capsule-btn:active {
     transform: scale(0.88);
+    background: rgba(255, 255, 255, 0.14);
   }
 
   /* Passes and Tickets Banner */
@@ -395,7 +459,7 @@
   .search-fab-wrap {
     position: fixed;
     right: 20px;
-    bottom: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     z-index: 35;
   }
 
@@ -467,14 +531,14 @@
     display: flex;
   }
 
-  /* Card Detail View (Transactions like screenshot 4) */
+  /* Card Detail View (Hold Near Reader + Latest Transactions) */
   .detail-view {
     position: fixed;
     inset: 0;
     background: #000000;
     z-index: 50;
     overflow-y: auto;
-    padding: 14px 16px 110px;
+    padding: 14px 16px calc(110px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
     transform: translateY(28px) scale(0.98);
     pointer-events: none;
@@ -537,7 +601,7 @@
     border-radius: var(--radius-card);
     overflow: hidden;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
-    margin-bottom: 28px;
+    margin-bottom: 34px;
     position: relative;
   }
 
@@ -548,10 +612,91 @@
     display: block;
   }
 
+  /* Hold Near Reader block */
+  .nfc-reader-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 0 38px;
+    gap: 14px;
+  }
+
+  .nfc-ring-wrap {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nfc-wave {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px solid rgba(10, 132, 255, 0.35);
+    animation: nfcPulse 2.2s var(--ease-ios) infinite;
+  }
+
+  .nfc-wave.outer {
+    inset: -8px;
+    border-color: rgba(10, 132, 255, 0.16);
+    animation-delay: 0.4s;
+  }
+
+  @keyframes nfcPulse {
+    0% { transform: scale(0.94); opacity: 0.85; }
+    60% { transform: scale(1.06); opacity: 0.35; }
+    100% { transform: scale(0.94); opacity: 0.85; }
+  }
+
+  .nfc-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid var(--blue);
+    background: rgba(10, 132, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .nfc-phone {
+    width: 24px;
+    height: 36px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #3a8dff 0%, #0a60d6 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 3px 10px rgba(10, 132, 255, 0.45);
+    position: relative;
+  }
+
+  .nfc-phone::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .nfc-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(235, 235, 245, 0.78);
+    letter-spacing: -0.2px;
+  }
+
   .tx-section-title {
     font-size: 20px;
     font-weight: 700;
-    letter-height: 24px;
+    line-height: 24px;
     letter-spacing: -0.3px;
     margin-bottom: 12px;
     padding-left: 2px;
@@ -715,8 +860,8 @@
   .modal-sheet {
     position: fixed;
     left: 50%;
-    bottom: 16px;
-    transform: translate(-50%, 110%);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 120%);
     width: min(412px, calc(100vw - 24px));
     background: #1c1c1e;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -792,14 +937,14 @@
   }
 
   .sheet-btn.save {
-    background: #0a84ff;
+    background: var(--blue);
     color: #fff;
   }
 
   /* Toast */
   .toast {
     position: fixed;
-    top: 18px;
+    top: calc(18px + env(safe-area-inset-top, 0px));
     left: 50%;
     transform: translateX(-50%) translateY(-24px);
     background: rgba(58, 58, 60, 0.95);
@@ -843,7 +988,7 @@
       </button>
 
       <div class="capsule">
-        <button class="capsule-btn active-pill" id="cubeBtn" aria-label="Собрать стопку">
+        <button class="capsule-btn" id="cubeBtn" aria-label="Собрать стопку">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
             <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
             <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
@@ -950,13 +1095,13 @@
   </div>
 </div>
 
-<!-- Card Detail Screen (Latest Transactions) -->
+<!-- Card Detail Screen (Hold Near Reader + Latest Transactions) -->
 <div class="detail-view" id="detailView">
   <div class="detail-inner">
     <div class="detail-top">
-      <button class="circle-btn" id="closeDetailBtn" aria-label="Закрыть">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M18 6L6 18M6 6l12 12"/>
+      <button class="circle-btn" id="closeDetailBtn" aria-label="Назад">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
         </svg>
       </button>
 
@@ -978,6 +1123,17 @@
 
     <div class="detail-card-wrap" id="detailCardWrap">
       <img id="detailCardImg" src="" alt="Card">
+    </div>
+
+    <div class="nfc-reader-box" id="nfcReaderBox">
+      <div class="nfc-ring-wrap">
+        <div class="nfc-wave outer"></div>
+        <div class="nfc-wave"></div>
+        <div class="nfc-circle">
+          <div class="nfc-phone"></div>
+        </div>
+      </div>
+      <div class="nfc-label">Hold Near Reader</div>
     </div>
 
     <div class="tx-section-title">Latest Transactions</div>
@@ -1045,10 +1201,10 @@
   const STORAGE_KEY = 'ios_wallet_clone_v2';
   const PROMO_KEY = 'ios_wallet_promo_v2';
 
-  let cards = []; // { id, name, src, transactions: [{ id, merchant, currency, amount, status, date }] }
+  let cards = [];
   let selectedCardId = null;
   let searchQuery = '';
-  let popoverMode = null; // 'plus' | 'dots' | 'detail'
+  let popoverMode = null;
 
   const photoInput = document.getElementById('photoInput');
   const toastEl = document.getElementById('toast');
@@ -1210,7 +1366,6 @@
     });
   }
 
-  // Detail Screen
   function openCardDetail(cardId) {
     const card = cards.find(c => c.id === cardId);
     if (!card) return;
@@ -1285,7 +1440,6 @@
     }[m]));
   }
 
-  // Popover Menu
   function openPopover(mode, anchorEl) {
     popoverMode = mode;
     popover.innerHTML = '';
@@ -1375,7 +1529,6 @@
     showToast('Карта удалена');
   }
 
-  // Manual Transaction Sheet
   function openTxSheet(presetCardId) {
     if (!cards.length) {
       showToast('Сначала добавь фото карты');
@@ -1448,7 +1601,6 @@
     showToast('Покупка добавлена');
   });
 
-  // Event bindings
   plusBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (popover.classList.contains('open') && popoverMode === 'plus') closePopover();
@@ -1470,7 +1622,6 @@
   });
 
   cubeBtn.addEventListener('click', () => {
-    cubeBtn.classList.add('active-pill');
     renderStack();
     showToast('Стопка собрана');
   });
