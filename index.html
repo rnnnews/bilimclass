@@ -9,11 +9,12 @@
     --bg: #000000;
     --surface: #1c1c1e;
     --surface-2: #2c2c2e;
-    --surface-pill: rgba(120, 120, 128, 0.28);
+    --surface-pill: rgba(58, 58, 60, 0.72);
     --text: #ffffff;
     --text-muted: rgba(235, 235, 245, 0.58);
     --separator: rgba(255, 255, 255, 0.12);
-    --card-radius: 16px;
+    --red: #ff453a;
+    --radius-card: 18px;
     --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -35,12 +36,20 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .app {
+  /* Main Wallet View */
+  .wallet-view {
     max-width: 440px;
     margin: 0 auto;
     min-height: 100vh;
-    padding: 16px 16px 104px;
-    position: relative;
+    padding: 14px 16px 110px;
+    transition: transform 0.45s var(--ease-ios), opacity 0.35s var(--ease-ios), filter 0.35s var(--ease-ios);
+  }
+
+  .wallet-view.detail-open {
+    transform: scale(0.95);
+    opacity: 0;
+    filter: blur(6px);
+    pointer-events: none;
   }
 
   /* Header */
@@ -48,91 +57,97 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 2px 18px;
+    padding: 6px 2px 18px;
     position: sticky;
     top: 0;
-    z-index: 40;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 72%, rgba(0, 0, 0, 0));
+    z-index: 30;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 75%, rgba(0, 0, 0, 0));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
 
   .title {
     font-size: 34px;
-    line-height: 41px;
+    line-height: 40px;
     font-weight: 700;
     letter-spacing: -0.5px;
   }
 
-  .header-actions {
+  .header-right {
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  .icon-btn {
-    width: 36px;
-    height: 36px;
+  .circle-btn {
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     background: var(--surface-pill);
     color: var(--text);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.22s var(--ease-spring), background 0.2s ease;
   }
 
-  .icon-btn:active {
+  .circle-btn:active {
     transform: scale(0.88);
-    background: rgba(120, 120, 128, 0.45);
+    background: rgba(99, 99, 102, 0.55);
+  }
+
+  /* Capsule with Cube + ••• */
+  .capsule {
+    height: 38px;
+    border-radius: 999px;
+    background: var(--surface-pill);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    gap: 2px;
   }
 
   .capsule-btn {
-    height: 36px;
+    width: 38px;
+    height: 32px;
     border-radius: 999px;
     border: none;
-    background: var(--surface-pill);
+    background: transparent;
     color: var(--text);
     display: flex;
     align-items: center;
-    padding: 0 4px;
+    justify-content: center;
     cursor: pointer;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    transition: transform 0.2s var(--ease-spring);
+    transition: background 0.25s var(--ease-ios), color 0.25s ease, transform 0.2s var(--ease-spring), box-shadow 0.25s ease;
+  }
+
+  .capsule-btn.active-pill {
+    background: rgba(255, 255, 255, 0.92);
+    color: #000000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   .capsule-btn:active {
-    transform: scale(0.95);
+    transform: scale(0.88);
   }
 
-  .capsule-part {
-    width: 34px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    transition: background-color 0.2s ease, transform 0.2s var(--ease-spring);
-  }
-
-  .capsule-part:active {
-    transform: scale(0.86);
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  /* Promo banner (Passes and Tickets) */
+  /* Passes and Tickets Banner */
   .promo-card {
     background: #8e8e93;
     border-radius: 22px;
     overflow: hidden;
     margin-bottom: 24px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    transition: transform 0.45s var(--ease-ios), opacity 0.35s ease, max-height 0.45s var(--ease-ios), margin 0.45s var(--ease-ios);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.48s var(--ease-ios), opacity 0.35s ease, max-height 0.48s var(--ease-ios), margin 0.48s var(--ease-ios);
     max-height: 420px;
   }
 
@@ -151,7 +166,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
   }
 
   .promo-close {
@@ -163,18 +177,17 @@
     border-radius: 50%;
     border: none;
     background: rgba(118, 118, 128, 0.45);
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 4;
     transition: transform 0.2s var(--ease-spring), background 0.2s;
   }
 
   .promo-close:active {
     transform: scale(0.85);
-    background: rgba(118, 118, 128, 0.7);
+    background: rgba(118, 118, 128, 0.72);
   }
 
   .tickets-grid {
@@ -195,7 +208,7 @@
     justify-content: center;
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
     position: relative;
-    transition: transform 0.5s var(--ease-spring);
+    transition: transform 0.55s var(--ease-spring);
   }
 
   .promo-card:hover .ticket:nth-child(odd) {
@@ -212,7 +225,6 @@
   .t-gift { background: #ff8a2b; transform: rotate(-2deg); border-radius: 9px; }
   .t-grad { background: #9b6bff; transform: rotate(6deg); border-radius: 9px; }
 
-  /* Notch cutouts on left/right of tickets */
   .t-music::before, .t-music::after,
   .t-coffee::before, .t-coffee::after,
   .t-plane::before, .t-plane::after,
@@ -270,20 +282,20 @@
     background: rgba(180, 180, 188, 0.8);
   }
 
-  /* Empty state (initially no cards) */
-  .empty-state {
-    border: 1.5px dashed rgba(255, 255, 255, 0.16);
+  /* Empty State */
+  .empty-box {
+    border: 1.5px dashed rgba(255, 255, 255, 0.14);
     border-radius: 20px;
     padding: 36px 20px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    animation: fadeIn 0.45s var(--ease-ios);
+    gap: 8px;
+    animation: fadeUp 0.4s var(--ease-ios);
   }
 
-  .empty-state.hidden {
+  .empty-box.hidden {
     display: none;
   }
 
@@ -293,76 +305,26 @@
     color: var(--text);
   }
 
-  .empty-sub {
+  .empty-desc {
     font-size: 14px;
     color: var(--text-muted);
-    max-width: 250px;
+    max-width: 240px;
     line-height: 19px;
   }
 
-  .add-photo-btn {
-    margin-top: 4px;
-    background: var(--surface-2);
-    color: var(--text);
-    border: none;
-    border-radius: 999px;
-    padding: 10px 18px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: transform 0.2s var(--ease-spring), background 0.2s;
-  }
-
-  .add-photo-btn:active {
-    transform: scale(0.94);
-    background: #3a3a3c;
-  }
-
-  /* Cards Stack */
-  .stack-section {
-    position: relative;
-    transition: opacity 0.35s var(--ease-ios);
-  }
-
-  .stack-header {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    padding: 0 2px;
-  }
-
-  .stack-header.visible {
-    display: flex;
-    animation: fadeIn 0.3s var(--ease-ios);
-  }
-
-  .stack-count {
+  /* Stack */
+  .stack-label {
     font-size: 13px;
     font-weight: 500;
     color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 2px;
+    display: none;
   }
 
-  .done-btn {
-    background: none;
-    border: none;
-    color: #0a84ff;
-    font-size: 17px;
-    font-weight: 600;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-4px);
-    transition: opacity 0.3s var(--ease-ios), transform 0.3s var(--ease-ios);
-  }
-
-  .done-btn.active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
+  .stack-label.visible {
+    display: block;
+    animation: fadeUp 0.3s var(--ease-ios);
   }
 
   .card-stack {
@@ -376,24 +338,24 @@
     left: 0;
     width: 100%;
     aspect-ratio: 1.586 / 1;
-    border-radius: var(--card-radius);
+    border-radius: var(--radius-card);
     overflow: hidden;
     background: #1c1c1e;
-    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.55), 0 14px 32px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 -5px 18px rgba(0, 0, 0, 0.55), 0 14px 30px rgba(0, 0, 0, 0.55);
     cursor: pointer;
-    transform-origin: center top;
     will-change: transform, opacity;
-    transition:
-      transform 0.58s var(--ease-ios),
-      opacity 0.42s var(--ease-ios),
-      box-shadow 0.45s var(--ease-ios);
+    transition: transform 0.58s var(--ease-ios), opacity 0.4s var(--ease-ios), box-shadow 0.45s var(--ease-ios);
+  }
+
+  .wallet-card:active {
+    transform: scale(0.985) !important;
   }
 
   .wallet-card.entering {
-    animation: cardPopIn 0.52s var(--ease-spring) forwards;
+    animation: cardEnter 0.52s var(--ease-spring) forwards;
   }
 
-  @keyframes cardPopIn {
+  @keyframes cardEnter {
     0% {
       opacity: 0;
       transform: translateY(36px) scale(0.92);
@@ -403,8 +365,8 @@
     }
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -416,96 +378,52 @@
     pointer-events: none;
   }
 
-  /* Subtle glossy sheen */
   .wallet-card::after {
     content: "";
-    position: inset;
+    position: absolute;
     inset: 0;
     background: linear-gradient(
       125deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.03) 35%,
-      rgba(255, 255, 255, 0) 60%
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.02) 38%,
+      rgba(255, 255, 255, 0) 62%
     );
     pointer-events: none;
   }
 
-  .card-label-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 20px 14px 10px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    opacity: 0;
-    transition: opacity 0.35s var(--ease-ios);
-    pointer-events: none;
-  }
-
-  .wallet-card.focused .card-label-bar {
-    opacity: 1;
-  }
-
-  .card-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: #fff;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-  }
-
-  .card-delete-mini {
-    pointer-events: auto;
-    background: rgba(255, 59, 48, 0.88);
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  /* Bottom Search Bar */
-  .search-wrap {
+  /* Bottom Search Button */
+  .search-fab-wrap {
     position: fixed;
     right: 20px;
     bottom: 24px;
-    z-index: 45;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+    z-index: 35;
   }
 
   .search-pill {
     width: 46px;
     height: 46px;
     border-radius: 999px;
-    background: rgba(44, 44, 46, 0.82);
+    background: rgba(44, 44, 46, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 13px;
     transition: width 0.42s var(--ease-ios), background 0.25s ease;
     overflow: hidden;
   }
 
   .search-pill.open {
     width: min(300px, calc(100vw - 32px));
-    background: rgba(58, 58, 60, 0.92);
+    background: rgba(58, 58, 60, 0.94);
   }
 
-  .search-trigger {
-    width: 22px;
-    height: 22px;
+  .search-btn {
     border: none;
     background: transparent;
-    color: rgba(235, 235, 245, 0.85);
+    color: rgba(235, 235, 245, 0.88);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -518,7 +436,7 @@
     border: none;
     outline: none;
     background: transparent;
-    color: #ffffff;
+    color: #fff;
     font-size: 15px;
     margin-left: 8px;
     opacity: 0;
@@ -533,70 +451,241 @@
 
   .search-clear {
     border: none;
-    background: rgba(142, 142, 147, 0.5);
+    background: rgba(142, 142, 147, 0.55);
     color: #fff;
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    font-size: 11px;
+    font-size: 12px;
     display: none;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    flex-shrink: 0;
   }
 
-  .search-pill.open.has-query .search-clear {
+  .search-pill.open.has-val .search-clear {
     display: flex;
   }
 
-  /* Popover / Sheet for ••• */
-  .popover-backdrop {
+  /* Card Detail View (Transactions like screenshot 4) */
+  .detail-view {
     position: fixed;
     inset: 0;
-    z-index: 60;
-    background: rgba(0, 0, 0, 0.35);
+    background: #000000;
+    z-index: 50;
+    overflow-y: auto;
+    padding: 14px 16px 110px;
     opacity: 0;
+    transform: translateY(28px) scale(0.98);
     pointer-events: none;
-    transition: opacity 0.28s var(--ease-ios);
+    transition: transform 0.48s var(--ease-ios), opacity 0.35s var(--ease-ios);
   }
 
-  .popover-backdrop.open {
+  .detail-view.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .detail-inner {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 2px 18px;
+  }
+
+  .detail-capsule {
+    height: 38px;
+    border-radius: 999px;
+    background: var(--surface-pill);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .detail-pill-btn {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-spring), background 0.2s;
+  }
+
+  .detail-pill-btn:active {
+    transform: scale(0.88);
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .detail-card-wrap {
+    width: 100%;
+    aspect-ratio: 1.586 / 1;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .detail-card-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tx-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-height: 24px;
+    letter-spacing: -0.3px;
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+
+  .tx-box {
+    background: var(--surface);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .tx-item {
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--separator);
+    transition: background 0.15s ease;
+  }
+
+  .tx-item:last-child {
+    border-bottom: none;
+  }
+
+  .tx-item:active {
+    background: var(--surface-2);
+  }
+
+  .tx-merchant {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .tx-status {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .tx-status.declined {
+    color: var(--red);
+  }
+
+  .tx-status.approved {
+    color: #30d158;
+  }
+
+  .tx-status.pending {
+    color: var(--text-muted);
+  }
+
+  .tx-date {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .tx-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .tx-amount {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(235, 235, 245, 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tx-chevron {
+    color: rgba(235, 235, 245, 0.35);
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .tx-empty {
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Popover Menu (+ and •••) */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .backdrop.open {
     opacity: 1;
     pointer-events: auto;
   }
 
-  .menu-popover {
+  .popover {
     position: fixed;
     top: 62px;
     right: 16px;
-    width: 224px;
-    background: rgba(44, 44, 46, 0.94);
+    width: 248px;
+    background: rgba(44, 44, 46, 0.95);
     backdrop-filter: blur(28px);
     -webkit-backdrop-filter: blur(28px);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 16px;
     padding: 6px;
-    z-index: 70;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    z-index: 80;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
     transform-origin: top right;
     transform: scale(0.86) translateY(-6px);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.34s var(--ease-spring), opacity 0.24s ease;
+    transition: transform 0.34s var(--ease-spring), opacity 0.22s ease;
   }
 
-  .menu-popover.open {
+  .popover.open {
     transform: scale(1) translateY(0);
     opacity: 1;
     pointer-events: auto;
   }
 
-  .menu-item {
+  .pop-btn {
     width: 100%;
     border: none;
     background: transparent;
-    color: #ffffff;
+    color: #fff;
     padding: 11px 12px;
     border-radius: 11px;
     font-size: 15px;
@@ -608,27 +697,112 @@
     transition: background 0.15s ease;
   }
 
-  .menu-item:active {
+  .pop-btn:active {
     background: rgba(255, 255, 255, 0.12);
   }
 
-  .menu-item.danger {
-    color: #ff453a;
+  .pop-btn.danger {
+    color: var(--red);
   }
 
-  .menu-divider {
+  .pop-sep {
     height: 1px;
     background: var(--separator);
     margin: 4px 8px;
   }
 
+  /* Modal Sheet for Manual Transaction */
+  .modal-sheet {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translate(-50%, 110%);
+    width: min(412px, calc(100vw - 24px));
+    background: #1c1c1e;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: 18px;
+    z-index: 90;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    transition: transform 0.42s var(--ease-ios);
+  }
+
+  .modal-sheet.open {
+    transform: translate(-50%, 0);
+  }
+
+  .sheet-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .field-group {
+    margin-bottom: 12px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .field-input, .field-select {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 11px 12px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .sheet-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .sheet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .sheet-btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-spring);
+  }
+
+  .sheet-btn:active {
+    transform: scale(0.96);
+  }
+
+  .sheet-btn.cancel {
+    background: var(--surface-2);
+    color: #fff;
+  }
+
+  .sheet-btn.save {
+    background: #0a84ff;
+    color: #fff;
+  }
+
   /* Toast */
   .toast {
     position: fixed;
-    top: 20px;
+    top: 18px;
     left: 50%;
     transform: translateX(-50%) translateY(-24px);
-    background: rgba(58, 58, 60, 0.94);
+    background: rgba(58, 58, 60, 0.95);
     backdrop-filter: blur(20px);
     color: #fff;
     padding: 9px 16px;
@@ -637,9 +811,8 @@
     font-weight: 500;
     opacity: 0;
     pointer-events: none;
-    z-index: 90;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    transition: transform 0.38s var(--ease-spring), opacity 0.25s ease;
+    z-index: 100;
+    transition: transform 0.36s var(--ease-spring), opacity 0.24s ease;
   }
 
   .toast.show {
@@ -655,27 +828,28 @@
 <body>
 
 <input type="file" id="photoInput" accept="image/*" multiple>
-
 <div class="toast" id="toast"></div>
 
-<div class="app" id="app">
+<!-- Main Wallet Screen -->
+<div class="wallet-view" id="walletView">
   <header class="header">
     <h1 class="title">Wallet</h1>
-    <div class="header-actions">
-      <button class="icon-btn" id="addBtn" aria-label="Добавить карту" title="Добавить фото карты">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+
+    <div class="header-right">
+      <button class="circle-btn" id="plusBtn" aria-label="Меню добавления и управления">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
           <path d="M12 5v14M5 12h14"/>
         </svg>
       </button>
 
-      <div class="capsule-btn" role="group" aria-label="Действия">
-        <button class="capsule-part" id="cubeBtn" aria-label="Свернуть стопку" title="Свернуть стопку">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+      <div class="capsule">
+        <button class="capsule-btn active-pill" id="cubeBtn" aria-label="Собрать стопку">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
             <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
             <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
           </svg>
         </button>
-        <button class="capsule-part" id="moreBtn" aria-label="Ещё" title="Меню">
+        <button class="capsule-btn" id="dotsBtn" aria-label="Ещё">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="5" cy="12" r="2"/>
             <circle cx="12" cy="12" r="2"/>
@@ -751,106 +925,192 @@
     </div>
   </section>
 
-  <!-- Empty state when no cards uploaded -->
-  <div class="empty-state" id="emptyState">
+  <!-- Empty state -->
+  <div class="empty-box" id="emptyBox">
     <div class="empty-title">Карт пока нет</div>
-    <div class="empty-sub">Нажми на плюс вверху или кнопку ниже, чтобы залить фото карты</div>
-    <button class="add-photo-btn" id="emptyAddBtn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <path d="M12 5v14M5 12h14"/>
-      </svg>
-      Загрузить фото
-    </button>
+    <div class="empty-desc">Нажми на «+» вверху, чтобы добавить фото карты или вписать покупку</div>
   </div>
 
   <!-- Cards Stack -->
-  <section class="stack-section" id="stackSection">
-    <div class="stack-header" id="stackHeader">
-      <span class="stack-count" id="stackCount"></span>
-      <button class="done-btn" id="doneBtn">Готово</button>
-    </div>
-    <div class="card-stack" id="cardStack"></div>
-  </section>
+  <div class="stack-label" id="stackLabel"></div>
+  <div class="card-stack" id="cardStack"></div>
 </div>
 
-<!-- Bottom Search Pill -->
-<div class="search-wrap">
+<!-- Bottom Search -->
+<div class="search-fab-wrap" id="searchFabWrap">
   <div class="search-pill" id="searchPill">
-    <button class="search-trigger" id="searchTrigger" aria-label="Поиск">
+    <button class="search-btn" id="searchBtn" aria-label="Поиск">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
         <circle cx="11" cy="11" r="7"/>
         <path d="M21 21l-4.35-4.35"/>
       </svg>
     </button>
-    <input type="text" class="search-input" id="searchInput" placeholder="Поиск карт...">
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск карт и покупок...">
     <button class="search-clear" id="searchClear" aria-label="Очистить">×</button>
   </div>
 </div>
 
+<!-- Card Detail Screen (Latest Transactions) -->
+<div class="detail-view" id="detailView">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="circle-btn" id="closeDetailBtn" aria-label="Закрыть">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="detail-capsule">
+        <button class="detail-pill-btn" id="detailPlusTxBtn" aria-label="Добавить покупку">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button class="detail-pill-btn" id="detailDotsBtn" aria-label="Опции карты">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="5" cy="12" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="19" cy="12" r="2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-card-wrap" id="detailCardWrap">
+      <img id="detailCardImg" src="" alt="Card">
+    </div>
+
+    <div class="tx-section-title">Latest Transactions</div>
+    <div class="tx-box" id="txList"></div>
+  </div>
+</div>
+
 <!-- Popover Menu -->
-<div class="popover-backdrop" id="popoverBackdrop"></div>
-<div class="menu-popover" id="menuPopover">
-  <button class="menu-item" id="menuAddPhoto">Добавить фото карты</button>
-  <button class="menu-item" id="menuShowPromo">Показать Passes & Tickets</button>
-  <div class="menu-divider"></div>
-  <button class="menu-item danger" id="menuClearCards">Удалить все карты</button>
+<div class="backdrop" id="backdrop"></div>
+<div class="popover" id="popover"></div>
+
+<!-- Add Transaction Modal -->
+<div class="modal-sheet" id="txSheet">
+  <div class="sheet-title">Новая покупка</div>
+
+  <div class="field-group" id="cardSelectGroup">
+    <label class="field-label" for="txCardSelect">Карта</label>
+    <select class="field-select" id="txCardSelect"></select>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label" for="txMerchant">Название / сервис</label>
+    <input type="text" class="field-input" id="txMerchant" placeholder="Например: Tele2applepay">
+  </div>
+
+  <div class="sheet-row">
+    <div class="field-group">
+      <label class="field-label" for="txCurrency">Валюта</label>
+      <select class="field-select" id="txCurrency">
+        <option value="KZT">KZT</option>
+        <option value="$">$</option>
+        <option value="€">€</option>
+        <option value="₽">₽</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="txAmount">Сумма</label>
+      <input type="text" class="field-input" id="txAmount" placeholder="5,288.00">
+    </div>
+  </div>
+
+  <div class="sheet-row">
+    <div class="field-group">
+      <label class="field-label" for="txStatus">Статус</label>
+      <select class="field-select" id="txStatus">
+        <option value="approved">Approved</option>
+        <option value="declined">Declined</option>
+        <option value="pending">Pending</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="txDate">Дата</label>
+      <input type="text" class="field-input" id="txDate" placeholder="11/27/26">
+    </div>
+  </div>
+
+  <div class="sheet-actions">
+    <button class="sheet-btn cancel" id="txCancelBtn">Отмена</button>
+    <button class="sheet-btn save" id="txSaveBtn">Добавить</button>
+  </div>
 </div>
 
 <script>
 (() => {
-  const STORAGE_KEY = 'wallet_photo_cards_v1';
-  const PROMO_KEY = 'wallet_promo_hidden_v1';
+  const STORAGE_KEY = 'ios_wallet_clone_v2';
+  const PROMO_KEY = 'ios_wallet_promo_v2';
 
-  let cards = [];
-  let activeCardId = null;
+  let cards = []; // { id, name, src, transactions: [{ id, merchant, currency, amount, status, date }] }
+  let selectedCardId = null;
   let searchQuery = '';
+  let popoverMode = null; // 'plus' | 'dots' | 'detail'
 
   const photoInput = document.getElementById('photoInput');
-  const addBtn = document.getElementById('addBtn');
-  const emptyAddBtn = document.getElementById('emptyAddBtn');
+  const toastEl = document.getElementById('toast');
+
+  const walletView = document.getElementById('walletView');
+  const detailView = document.getElementById('detailView');
+  const searchFabWrap = document.getElementById('searchFabWrap');
+
+  const plusBtn = document.getElementById('plusBtn');
   const cubeBtn = document.getElementById('cubeBtn');
-  const moreBtn = document.getElementById('moreBtn');
-  const doneBtn = document.getElementById('doneBtn');
+  const dotsBtn = document.getElementById('dotsBtn');
 
   const promoCard = document.getElementById('promoCard');
   const promoClose = document.getElementById('promoClose');
   const promoGet = document.getElementById('promoGet');
 
-  const emptyState = document.getElementById('emptyState');
-  const stackHeader = document.getElementById('stackHeader');
-  const stackCount = document.getElementById('stackCount');
+  const emptyBox = document.getElementById('emptyBox');
+  const stackLabel = document.getElementById('stackLabel');
   const cardStack = document.getElementById('cardStack');
 
   const searchPill = document.getElementById('searchPill');
-  const searchTrigger = document.getElementById('searchTrigger');
+  const searchBtn = document.getElementById('searchBtn');
   const searchInput = document.getElementById('searchInput');
   const searchClear = document.getElementById('searchClear');
 
-  const popoverBackdrop = document.getElementById('popoverBackdrop');
-  const menuPopover = document.getElementById('menuPopover');
-  const menuAddPhoto = document.getElementById('menuAddPhoto');
-  const menuShowPromo = document.getElementById('menuShowPromo');
-  const menuClearCards = document.getElementById('menuClearCards');
+  const closeDetailBtn = document.getElementById('closeDetailBtn');
+  const detailPlusTxBtn = document.getElementById('detailPlusTxBtn');
+  const detailDotsBtn = document.getElementById('detailDotsBtn');
+  const detailCardImg = document.getElementById('detailCardImg');
+  const txList = document.getElementById('txList');
 
-  const toastEl = document.getElementById('toast');
+  const backdrop = document.getElementById('backdrop');
+  const popover = document.getElementById('popover');
+
+  const txSheet = document.getElementById('txSheet');
+  const txCardSelect = document.getElementById('txCardSelect');
+  const cardSelectGroup = document.getElementById('cardSelectGroup');
+  const txMerchant = document.getElementById('txMerchant');
+  const txCurrency = document.getElementById('txCurrency');
+  const txAmount = document.getElementById('txAmount');
+  const txStatus = document.getElementById('txStatus');
+  const txDate = document.getElementById('txDate');
+  const txCancelBtn = document.getElementById('txCancelBtn');
+  const txSaveBtn = document.getElementById('txSaveBtn');
+
   let toastTimer = null;
-
-  function showToast(text) {
-    toastEl.textContent = text;
+  function showToast(msg) {
+    toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
   }
 
-  function saveState() {
+  function save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
-    } catch (e) {
-      showToast('Картинка слишком большая для памяти браузера');
+    } catch (_) {
+      showToast('Не хватило места для сохранения фото');
     }
   }
 
-  function loadState() {
+  function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -863,225 +1123,388 @@
     } catch (_) {}
   }
 
-  function openPhotoPicker() {
+  function readFile(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  function triggerAddPhoto() {
     closePopover();
     photoInput.value = '';
     photoInput.click();
-  }
-
-  function readFileAsDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
   }
 
   photoInput.addEventListener('change', async (e) => {
     const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
     if (!files.length) return;
 
-    const newItems = [];
-    for (const file of files) {
-      const dataUrl = await readFileAsDataUrl(file);
-      const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Card';
-      newItems.push({
-        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        name: cleanName,
-        src: dataUrl
+    const added = [];
+    for (const f of files) {
+      const src = await readFile(f);
+      const name = f.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Card';
+      added.push({
+        id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        name,
+        src,
+        transactions: []
       });
     }
 
-    cards = [...newItems, ...cards];
-    activeCardId = null;
-    saveState();
-    render(new Set(newItems.map(i => i.id)));
-    showToast(newItems.length > 1 ? `Добавлено карт: ${newItems.length}` : 'Карта добавлена');
+    cards = [...added, ...cards];
+    save();
+    renderStack(new Set(added.map(x => x.id)));
+    showToast(added.length > 1 ? `Добавлено карт: ${added.length}` : 'Карта добавлена');
   });
-
-  function deleteCard(id, event) {
-    event.stopPropagation();
-    cards = cards.filter(c => c.id !== id);
-    if (activeCardId === id) activeCardId = null;
-    saveState();
-    render();
-    showToast('Карта удалена');
-  }
 
   function getFilteredCards() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return cards;
-    return cards.filter(c => c.name.toLowerCase().includes(q));
+    return cards.filter(c =>
+      c.name.toLowerCase().includes(q) ||
+      (c.transactions || []).some(t =>
+        t.merchant.toLowerCase().includes(q) ||
+        t.amount.toLowerCase().includes(q) ||
+        t.status.toLowerCase().includes(q)
+      )
+    );
   }
 
-  function render(newlyAddedIds = new Set()) {
-    const visibleCards = getFilteredCards();
-    const hasAny = cards.length > 0;
+  function renderStack(newIds = new Set()) {
+    const list = getFilteredCards();
+    const hasCards = cards.length > 0;
 
-    emptyState.classList.toggle('hidden', hasAny);
-    stackHeader.classList.toggle('visible', hasAny);
-    stackCount.textContent = hasAny
-      ? (searchQuery.trim() ? `Найдено: ${visibleCards.length}` : `Карты: ${cards.length}`)
+    emptyBox.classList.toggle('hidden', hasCards);
+    stackLabel.classList.toggle('visible', hasCards);
+    stackLabel.textContent = hasCards
+      ? (searchQuery.trim() ? `Найдено: ${list.length}` : `Карты: ${cards.length}`)
       : '';
 
-    doneBtn.classList.toggle('active', Boolean(activeCardId));
-
     cardStack.innerHTML = '';
-
-    if (!visibleCards.length) {
+    if (!list.length) {
       cardStack.style.height = '0px';
       return;
     }
 
-    const stackWidth = cardStack.clientWidth || Math.min(window.innerWidth - 32, 408);
-    const cardHeight = stackWidth / 1.586;
+    const width = cardStack.clientWidth || Math.min(window.innerWidth - 32, 408);
+    const cardH = width / 1.586;
+    const step = 54;
+    cardStack.style.height = (cardH + Math.max(0, list.length - 1) * step) + 'px';
 
-    // Peak offset between stacked cards (like iOS Wallet cascade)
-    const peekStep = 52;
-    const totalStackedHeight = cardHeight + Math.max(0, visibleCards.length - 1) * peekStep;
-    const expandedHeight = cardHeight + 80;
-
-    cardStack.style.height = (activeCardId ? expandedHeight : totalStackedHeight) + 'px';
-
-    visibleCards.forEach((card, idx) => {
+    list.forEach((card, i) => {
       const el = document.createElement('div');
-      el.className = 'wallet-card' + (newlyAddedIds.has(card.id) ? ' entering' : '');
-      el.style.zIndex = String(visibleCards.length - idx);
+      el.className = 'wallet-card' + (newIds.has(card.id) ? ' entering' : '');
+      el.style.zIndex = String(list.length - i);
+      el.style.transform = `translate3d(0, ${i * step}px, 0)`;
 
       const img = document.createElement('img');
       img.src = card.src;
       img.alt = card.name;
       el.appendChild(img);
 
-      const labelBar = document.createElement('div');
-      labelBar.className = 'card-label-bar';
-      labelBar.innerHTML = `<span class="card-name">${escapeHtml(card.name)}</span>`;
-
-      const delBtn = document.createElement('button');
-      delBtn.className = 'card-delete-mini';
-      delBtn.textContent = 'Удалить';
-      delBtn.addEventListener('click', (ev) => deleteCard(card.id, ev));
-      labelBar.appendChild(delBtn);
-      el.appendChild(labelBar);
-
-      if (activeCardId === null) {
-        // Default stacked cascade
-        const y = idx * peekStep;
-        el.style.transform = `translate3d(0, ${y}px, 0) scale(1)`;
-        el.style.opacity = '1';
-      } else if (activeCardId === card.id) {
-        // Focused card brought smoothly to top
-        el.classList.add('focused');
-        el.style.zIndex = '30';
-        el.style.transform = 'translate3d(0, 6px, 0) scale(1.02)';
-        el.style.opacity = '1';
-      } else {
-        // Other cards slide down cleanly out of the way
-        const otherIndex = visibleCards.filter(c => c.id !== activeCardId).indexOf(card);
-        const dropY = cardHeight + 28 + otherIndex * 46;
-        el.style.zIndex = String(10 - otherIndex);
-        el.style.transform = `translate3d(0, ${dropY}px, 0) scale(0.96)`;
-        el.style.opacity = '0.45';
-      }
-
-      el.addEventListener('click', () => {
-        if (activeCardId === card.id) {
-          activeCardId = null;
-        } else {
-          activeCardId = card.id;
-        }
-        render();
-      });
-
+      el.addEventListener('click', () => openCardDetail(card.id));
       cardStack.appendChild(el);
     });
   }
 
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({
+  // Detail Screen
+  function openCardDetail(cardId) {
+    const card = cards.find(c => c.id === cardId);
+    if (!card) return;
+    selectedCardId = cardId;
+    detailCardImg.src = card.src;
+    renderTransactions(card);
+
+    walletView.classList.add('detail-open');
+    searchFabWrap.style.opacity = '0';
+    searchFabWrap.style.pointerEvents = 'none';
+    detailView.classList.add('open');
+    detailView.scrollTop = 0;
+  }
+
+  function closeCardDetail() {
+    closePopover();
+    detailView.classList.remove('open');
+    walletView.classList.remove('detail-open');
+    searchFabWrap.style.opacity = '1';
+    searchFabWrap.style.pointerEvents = 'auto';
+    selectedCardId = null;
+    renderStack();
+  }
+
+  function renderTransactions(card) {
+    const txs = card.transactions || [];
+    txList.innerHTML = '';
+
+    if (!txs.length) {
+      txList.innerHTML = '<div class="tx-empty">Покупок пока нет — добавь через «+» вверху</div>';
+      return;
+    }
+
+    txs.forEach((tx, idx) => {
+      const row = document.createElement('div');
+      row.className = 'tx-item';
+
+      const statusLabel = tx.status === 'declined'
+        ? 'Declined'
+        : tx.status === 'pending'
+          ? 'Pending'
+          : 'Approved';
+
+      row.innerHTML = `
+        <div>
+          <div class="tx-merchant">${esc(tx.merchant)}</div>
+          <div class="tx-status ${tx.status}">${statusLabel}</div>
+          <div class="tx-date">${esc(tx.date)}</div>
+        </div>
+        <div class="tx-right">
+          <span class="tx-amount">${esc(tx.currency)} ${esc(tx.amount)}</span>
+          <span class="tx-chevron">›</span>
+        </div>
+      `;
+
+      row.addEventListener('click', () => {
+        if (confirm(`Удалить покупку «${tx.merchant}»?`)) {
+          card.transactions.splice(idx, 1);
+          save();
+          renderTransactions(card);
+          showToast('Покупка удалена');
+        }
+      });
+
+      txList.appendChild(row);
+    });
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, m => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
   }
 
-  // Promo actions
+  // Popover Menu
+  function openPopover(mode, anchorEl) {
+    popoverMode = mode;
+    popover.innerHTML = '';
+
+    const addItem = (label, fn, danger = false) => {
+      const b = document.createElement('button');
+      b.className = 'pop-btn' + (danger ? ' danger' : '');
+      b.textContent = label;
+      b.addEventListener('click', fn);
+      popover.appendChild(b);
+    };
+
+    const addSep = () => {
+      const d = document.createElement('div');
+      d.className = 'pop-sep';
+      popover.appendChild(d);
+    };
+
+    if (mode === 'plus') {
+      addItem('Добавить фото карты', triggerAddPhoto);
+      addItem('Вписать покупку', () => {
+        closePopover();
+        openTxSheet(selectedCardId);
+      });
+      if (cards.length) {
+        addSep();
+        cards.forEach(c => {
+          addItem(`Удалить: ${c.name}`, () => {
+            deleteCardById(c.id);
+            closePopover();
+          }, true);
+        });
+      }
+    } else if (mode === 'dots') {
+      addItem('Добавить фото карты', triggerAddPhoto);
+      addItem('Вписать покупку', () => {
+        closePopover();
+        openTxSheet(null);
+      });
+      addItem('Показать Passes & Tickets', () => {
+        promoCard.classList.remove('hidden');
+        try { localStorage.removeItem(PROMO_KEY); } catch (_) {}
+        closePopover();
+      });
+      if (cards.length) {
+        addSep();
+        addItem('Удалить все карты', () => {
+          cards = [];
+          save();
+          closePopover();
+          renderStack();
+          showToast('Все карты удалены');
+        }, true);
+      }
+    } else if (mode === 'detail') {
+      addItem('Вписать покупку', () => {
+        closePopover();
+        openTxSheet(selectedCardId);
+      });
+      addSep();
+      addItem('Удалить эту карту', () => {
+        const id = selectedCardId;
+        closePopover();
+        closeCardDetail();
+        deleteCardById(id);
+      }, true);
+    }
+
+    const rect = anchorEl.getBoundingClientRect();
+    popover.style.top = Math.round(rect.bottom + 8) + 'px';
+    popover.style.right = Math.max(12, Math.round(window.innerWidth - rect.right)) + 'px';
+
+    popover.classList.add('open');
+    backdrop.classList.add('open');
+  }
+
+  function closePopover() {
+    popover.classList.remove('open');
+    backdrop.classList.remove('open');
+    popoverMode = null;
+  }
+
+  function deleteCardById(id) {
+    cards = cards.filter(c => c.id !== id);
+    save();
+    renderStack();
+    showToast('Карта удалена');
+  }
+
+  // Manual Transaction Sheet
+  function openTxSheet(presetCardId) {
+    if (!cards.length) {
+      showToast('Сначала добавь фото карты');
+      return;
+    }
+
+    txCardSelect.innerHTML = '';
+    cards.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.name;
+      txCardSelect.appendChild(opt);
+    });
+
+    if (presetCardId) {
+      txCardSelect.value = presetCardId;
+      cardSelectGroup.style.display = 'none';
+    } else {
+      cardSelectGroup.style.display = 'block';
+    }
+
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const yy = String(now.getFullYear()).slice(-2);
+
+    txMerchant.value = '';
+    txAmount.value = '';
+    txStatus.value = 'declined';
+    txDate.value = `${mm}/${dd}/${yy}`;
+
+    backdrop.classList.add('open');
+    txSheet.classList.add('open');
+    setTimeout(() => txMerchant.focus(), 150);
+  }
+
+  function closeTxSheet() {
+    txSheet.classList.remove('open');
+    if (!popoverMode) backdrop.classList.remove('open');
+  }
+
+  txCancelBtn.addEventListener('click', closeTxSheet);
+
+  txSaveBtn.addEventListener('click', () => {
+    const targetId = cardSelectGroup.style.display === 'none' ? selectedCardId : txCardSelect.value;
+    const card = cards.find(c => c.id === targetId);
+    if (!card) return;
+
+    const merchant = txMerchant.value.trim() || 'Purchase';
+    const amount = txAmount.value.trim() || '0.00';
+    const currency = txCurrency.value;
+    const status = txStatus.value;
+    const date = txDate.value.trim() || '11/27/26';
+
+    card.transactions = card.transactions || [];
+    card.transactions.unshift({
+      id: 'tx_' + Date.now(),
+      merchant,
+      currency,
+      amount,
+      status,
+      date
+    });
+
+    save();
+    closeTxSheet();
+    if (selectedCardId === card.id) {
+      renderTransactions(card);
+    }
+    showToast('Покупка добавлена');
+  });
+
+  // Event bindings
+  plusBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (popover.classList.contains('open') && popoverMode === 'plus') closePopover();
+    else openPopover('plus', plusBtn);
+  });
+
+  dotsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (popover.classList.contains('open') && popoverMode === 'dots') closePopover();
+    else openPopover('dots', dotsBtn);
+  });
+
+  detailPlusTxBtn.addEventListener('click', () => openTxSheet(selectedCardId));
+
+  detailDotsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (popover.classList.contains('open') && popoverMode === 'detail') closePopover();
+    else openPopover('detail', detailDotsBtn);
+  });
+
+  cubeBtn.addEventListener('click', () => {
+    cubeBtn.classList.add('active-pill');
+    renderStack();
+    showToast('Стопка собрана');
+  });
+
+  closeDetailBtn.addEventListener('click', closeCardDetail);
+
+  backdrop.addEventListener('click', () => {
+    closePopover();
+    closeTxSheet();
+  });
+
   promoClose.addEventListener('click', () => {
     promoCard.classList.add('hidden');
     try { localStorage.setItem(PROMO_KEY, '1'); } catch (_) {}
   });
 
-  promoGet.addEventListener('click', () => {
-    showToast('Passes & Tickets');
-  });
+  promoGet.addEventListener('click', () => showToast('Passes & Tickets'));
 
-  // Buttons
-  addBtn.addEventListener('click', openPhotoPicker);
-  emptyAddBtn.addEventListener('click', openPhotoPicker);
-  menuAddPhoto.addEventListener('click', openPhotoPicker);
-
-  cubeBtn.addEventListener('click', () => {
-    activeCardId = null;
-    render();
-    showToast('Стопка собрана');
-  });
-
-  doneBtn.addEventListener('click', () => {
-    activeCardId = null;
-    render();
-  });
-
-  // Popover menu
-  function openPopover() {
-    menuPopover.classList.add('open');
-    popoverBackdrop.classList.add('open');
-  }
-
-  function closePopover() {
-    menuPopover.classList.remove('open');
-    popoverBackdrop.classList.remove('open');
-  }
-
-  moreBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (menuPopover.classList.contains('open')) closePopover();
-    else openPopover();
-  });
-
-  popoverBackdrop.addEventListener('click', closePopover);
-
-  menuShowPromo.addEventListener('click', () => {
-    promoCard.classList.remove('hidden');
-    try { localStorage.removeItem(PROMO_KEY); } catch (_) {}
-    closePopover();
-  });
-
-  menuClearCards.addEventListener('click', () => {
-    cards = [];
-    activeCardId = null;
-    saveState();
-    closePopover();
-    render();
-    showToast('Все карты удалены');
-  });
-
-  // Search pill
-  searchTrigger.addEventListener('click', () => {
+  searchBtn.addEventListener('click', () => {
     searchPill.classList.add('open');
     setTimeout(() => searchInput.focus(), 140);
   });
 
   searchInput.addEventListener('input', () => {
     searchQuery = searchInput.value;
-    searchPill.classList.toggle('has-query', Boolean(searchQuery.trim()));
-    activeCardId = null;
-    render();
+    searchPill.classList.toggle('has-val', Boolean(searchQuery.trim()));
+    renderStack();
   });
 
   searchClear.addEventListener('click', () => {
     searchInput.value = '';
     searchQuery = '';
-    searchPill.classList.remove('has-query');
-    render();
+    searchPill.classList.remove('has-val');
+    renderStack();
     searchInput.focus();
   });
 
@@ -1091,10 +1514,10 @@
     }
   });
 
-  window.addEventListener('resize', () => render());
+  window.addEventListener('resize', () => renderStack());
 
-  loadState();
-  render();
+  load();
+  renderStack();
 })();
 </script>
 </body>
