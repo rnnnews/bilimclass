@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#1e1e1e">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wallet">
 <title>Wallet</title>
 <script>
@@ -28,54 +28,23 @@
           <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
         </filter>
       </defs>
-
       <rect width="1024" height="1024" rx="224" fill="url(#bgGrad)"/>
-
       <rect x="120" y="212" width="784" height="584" rx="68" fill="#e6e2d8"/>
-
-      <g filter="url(#cardShadow)">
-        <rect x="144" y="246" width="736" height="240" rx="44" fill="#3a96db"/>
-      </g>
-
-      <g filter="url(#cardShadow)">
-        <rect x="144" y="316" width="736" height="240" rx="44" fill="#f7b318"/>
-      </g>
-
-      <g filter="url(#cardShadow)">
-        <rect x="144" y="386" width="736" height="240" rx="44" fill="#52c433"/>
-      </g>
-
-      <g filter="url(#cardShadow)">
-        <rect x="144" y="456" width="736" height="240" rx="44" fill="#f0675c"/>
-      </g>
-
+      <g filter="url(#cardShadow)"><rect x="144" y="246" width="736" height="240" rx="44" fill="#3a96db"/></g>
+      <g filter="url(#cardShadow)"><rect x="144" y="316" width="736" height="240" rx="44" fill="#f7b318"/></g>
+      <g filter="url(#cardShadow)"><rect x="144" y="386" width="736" height="240" rx="44" fill="#52c433"/></g>
+      <g filter="url(#cardShadow)"><rect x="144" y="456" width="736" height="240" rx="44" fill="#f0675c"/></g>
       <g filter="url(#pocketShadow)">
-        <path d="M 120 518
-                 L 368 518
-                 C 412 518, 434 594, 512 594
-                 C 590 594, 612 518, 656 518
-                 L 904 518
-                 L 904 728
-                 C 904 765.5, 873.5 796, 836 796
-                 L 188 796
-                 C 150.5 796, 120 765.5, 120 728 Z"
-              fill="url(#pocketGrad)"/>
-        <path d="M 122 520 L 368 520 C 412 520, 434 596, 512 596 C 590 596, 612 520, 656 520 L 902 520"
-              fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3"/>
+        <path d="M 120 518 L 368 518 C 412 518, 434 594, 512 594 C 590 594, 612 518, 656 518 L 904 518 L 904 728 C 904 765.5, 873.5 796, 836 796 L 188 796 C 150.5 796, 120 765.5, 120 728 Z" fill="url(#pocketGrad)"/>
+        <path d="M 122 520 L 368 520 C 412 520, 434 596, 512 596 C 590 596, 612 520, 656 520 L 902 520" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3"/>
       </g>
     </svg>`;
 
     const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
     const appleLink = document.createElement('link');
     appleLink.rel = 'apple-touch-icon';
     appleLink.href = iconUrl;
     document.head.appendChild(appleLink);
-
-    const shortcutLink = document.createElement('link');
-    shortcutLink.rel = 'shortcut icon';
-    shortcutLink.href = iconUrl;
-    document.head.appendChild(shortcutLink);
 
     const manifest = {
       name: 'Wallet',
@@ -83,49 +52,18 @@
       start_url: './',
       scope: './',
       display: 'standalone',
-      background_color: '#1c1c1c',
-      theme_color: '#1e1e1e',
-      icons: [
-        { src: iconUrl, sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-      ]
+      background_color: '#000000',
+      theme_color: '#000000',
+      icons: [{ src: iconUrl, sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
     };
 
     try {
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestUrl = URL.createObjectURL(blob);
       const manifestLink = document.createElement('link');
       manifestLink.rel = 'manifest';
-      manifestLink.href = manifestUrl;
+      manifestLink.href = URL.createObjectURL(blob);
       document.head.appendChild(manifestLink);
     } catch (_) {}
-
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      const swCode = `
-        const CACHE = 'wallet-pwa-v10';
-        self.addEventListener('install', e => {
-          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', e => {
-          e.waitUntil(self.clients.claim());
-        });
-        self.addEventListener('fetch', e => {
-          if (e.request.method !== 'GET') return;
-          e.respondWith(
-            caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-              const copy = res.clone();
-              caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-              return res;
-            }).catch(() => cached))
-          );
-        });
-      `;
-      try {
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-      } catch (_) {}
-    }
   })();
 </script>
 <style>
@@ -160,13 +98,23 @@
     height: 0;
   }
 
-  html, body {
-    background: var(--bg);
+  html {
+    background: #000000;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background: #000000;
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
     overflow-x: hidden;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -174,9 +122,9 @@
   .wallet-view {
     max-width: 440px;
     margin: 0 auto;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 14px 16px calc(116px + env(safe-area-inset-bottom, 0px));
+    min-height: 100%;
+    background: #000000;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(116px + env(safe-area-inset-bottom, 0px));
     transition: transform 0.42s var(--ease-smooth), opacity 0.32s var(--ease-smooth);
     will-change: transform, opacity;
   }
@@ -196,7 +144,7 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 75%, rgba(0, 0, 0, 0));
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.94) 75%, rgba(0, 0, 0, 0));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
@@ -278,6 +226,7 @@
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     transition: transform 0.45s var(--ease-smooth), opacity 0.3s ease, max-height 0.45s var(--ease-smooth), margin 0.45s var(--ease-smooth);
     max-height: 420px;
+    will-change: transform;
   }
 
   .promo-card.hidden {
@@ -337,7 +286,6 @@
     justify-content: center;
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
     position: relative;
-    transition: transform 0.45s var(--ease-spring);
   }
 
   .t-music { background: #ff5a67; transform: rotate(-6deg); }
@@ -414,7 +362,6 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    animation: fadeUp 0.4s var(--ease-smooth);
   }
 
   .empty-box.hidden {
@@ -435,20 +382,6 @@
   }
 
   /* Stack */
-  .stack-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-    padding-left: 2px;
-    display: none;
-  }
-
-  .stack-label.visible {
-    display: block;
-    animation: fadeUp 0.3s var(--ease-smooth);
-  }
-
   .card-stack {
     position: relative;
     width: 100%;
@@ -469,6 +402,25 @@
     transition: transform 0.46s var(--ease-smooth), opacity 0.32s var(--ease-smooth);
   }
 
+  .wallet-card.dragging {
+    transition: none !important;
+  }
+
+  .wallet-card.is-png {
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .wallet-card.is-png::after {
+    display: none;
+  }
+
+  .wallet-card.is-png img {
+    object-fit: contain;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+  }
+
   .wallet-card:active {
     transform: translate3d(0, var(--stack-y, 0px), 0) scale(0.985);
   }
@@ -485,11 +437,6 @@
     100% {
       opacity: 1;
     }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
   }
 
   .wallet-card img {
@@ -513,6 +460,131 @@
     pointer-events: none;
   }
 
+  /* Boarding Pass Card Design */
+  .bp-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px 14px;
+    color: #ffffff;
+    position: relative;
+  }
+
+  .bp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bp-airline {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .bp-flight-badge {
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+
+  .bp-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0;
+  }
+
+  .bp-code {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+  }
+
+  .bp-city {
+    font-size: 11px;
+    opacity: 0.78;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .bp-plane-line {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    opacity: 0.9;
+  }
+
+  .bp-dash {
+    flex: 1;
+    height: 1px;
+    border-bottom: 1.5px dashed rgba(255, 255, 255, 0.5);
+  }
+
+  .bp-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.28);
+  }
+
+  .bp-meta-lbl {
+    font-size: 9px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    letter-spacing: 0.4px;
+  }
+
+  .bp-meta-val {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  /* Detailed Boarding Pass Barcode Section */
+  .bp-detail-barcode {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px 20px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    color: #000000;
+  }
+
+  .bp-barcode-bars {
+    height: 54px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      #000 0px, #000 3px,
+      transparent 3px, transparent 5px,
+      #000 5px, #000 6px,
+      transparent 6px, transparent 9px,
+      #000 9px, #000 13px,
+      transparent 13px, transparent 16px,
+      #000 16px, #000 18px,
+      transparent 18px, transparent 22px
+    );
+    margin-bottom: 8px;
+  }
+
+  .bp-barcode-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #333;
+  }
+
   /* Flying Card Clone */
   .flying-card {
     position: fixed;
@@ -526,11 +598,21 @@
     transition: transform 0.44s var(--ease-smooth);
   }
 
+  .flying-card.is-png {
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
   .flying-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .flying-card.is-png img {
+    object-fit: contain;
   }
 
   /* Bottom Search Button */
@@ -611,17 +693,15 @@
     display: flex;
   }
 
-  /* Card Detail View (Card + Latest Transactions) */
+  /* Card Detail View */
   .detail-view {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: #000000;
     z-index: 50;
     overflow-y: auto;
-    padding: 14px 16px calc(110px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: none;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -695,8 +775,14 @@
     overflow: hidden;
     background: #1c1c1e;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
-    margin-bottom: 30px;
+    margin-bottom: 24px;
     position: relative;
+  }
+
+  .detail-card-wrap.is-png {
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
   }
 
   .detail-card-wrap.glide-hidden {
@@ -708,6 +794,11 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .detail-card-wrap.is-png img {
+    object-fit: contain;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
   }
 
   .detail-tx-area {
@@ -768,17 +859,9 @@
     margin-bottom: 2px;
   }
 
-  .tx-status.declined {
-    color: var(--red);
-  }
-
-  .tx-status.approved {
-    color: #30d158;
-  }
-
-  .tx-status.pending {
-    color: var(--text-muted);
-  }
+  .tx-status.declined { color: var(--red); }
+  .tx-status.approved { color: #30d158; }
+  .tx-status.pending { color: var(--text-muted); }
 
   .tx-date {
     font-size: 14px;
@@ -816,14 +899,12 @@
   /* Transaction Receipt / Detail Sheet */
   .receipt-view {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: #000000;
     z-index: 65;
     overflow-y: auto;
-    padding: 14px 16px calc(64px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: none;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(64px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
     visibility: hidden;
     transform: translate3d(24px, 0, 0);
@@ -845,14 +926,8 @@
     background: #000000;
   }
 
-  .receipt-top {
-    padding: 6px 2px 10px;
-  }
-
-  .receipt-hero {
-    text-align: center;
-    padding: 6px 8px 28px;
-  }
+  .receipt-top { padding: 6px 2px 10px; }
+  .receipt-hero { text-align: center; padding: 6px 8px 28px; }
 
   .receipt-amount {
     font-size: 46px;
@@ -909,15 +984,8 @@
     font-size: 16px;
   }
 
-  .receipt-total-label {
-    font-weight: 600;
-    color: #ffffff;
-  }
-
-  .receipt-total-val {
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
+  .receipt-total-label { font-weight: 600; color: #ffffff; }
+  .receipt-total-val { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
   .receipt-action-card {
     background: var(--surface);
@@ -939,13 +1007,8 @@
     transition: background 0.15s ease;
   }
 
-  .receipt-link-btn:active {
-    background: var(--surface-2);
-  }
-
-  .receipt-link-btn.danger-link {
-    color: var(--red);
-  }
+  .receipt-link-btn:active { background: var(--surface-2); }
+  .receipt-link-btn.danger-link { color: var(--red); }
 
   .receipt-helper {
     font-size: 13px;
@@ -974,7 +1037,7 @@
     position: fixed;
     top: 68px;
     right: 16px;
-    width: 248px;
+    width: 262px;
     background: rgba(44, 44, 46, 0.96);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
@@ -1012,13 +1075,8 @@
     transition: background 0.15s ease;
   }
 
-  .pop-btn:active {
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .pop-btn.danger {
-    color: var(--red);
-  }
+  .pop-btn:active { background: rgba(255, 255, 255, 0.12); }
+  .pop-btn.danger { color: var(--red); }
 
   .pop-sep {
     height: 1px;
@@ -1026,12 +1084,12 @@
     margin: 4px 8px;
   }
 
-  /* Modal Sheet for Manual Transaction */
+  /* Modal Sheets */
   .modal-sheet {
     position: fixed;
     left: 50%;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    transform: translate3d(-50%, 110%, 0);
+    transform: translate3d(-50%, 115%, 0);
     width: min(412px, calc(100vw - 24px));
     background: #1c1c1e;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1053,9 +1111,7 @@
     margin-bottom: 14px;
   }
 
-  .field-group {
-    margin-bottom: 12px;
-  }
+  .field-group { margin-bottom: 12px; }
 
   .field-label {
     display: block;
@@ -1098,19 +1154,9 @@
     transition: transform 0.2s var(--ease-spring);
   }
 
-  .sheet-btn:active {
-    transform: scale(0.96);
-  }
-
-  .sheet-btn.cancel {
-    background: var(--surface-2);
-    color: #fff;
-  }
-
-  .sheet-btn.save {
-    background: var(--blue);
-    color: #fff;
-  }
+  .sheet-btn:active { transform: scale(0.96); }
+  .sheet-btn.cancel { background: var(--surface-2); color: #fff; }
+  .sheet-btn.save { background: var(--blue); color: #fff; }
 
   /* Toast */
   .toast {
@@ -1136,14 +1182,13 @@
     transform: translate3d(-50%, 0, 0);
   }
 
-  input[type="file"] {
-    display: none;
-  }
+  input[type="file"] { display: none; }
 </style>
 </head>
 <body>
 
 <input type="file" id="photoInput" accept="image/*" multiple>
+<input type="file" id="pngInput" accept="image/png,image/webp,image/*" multiple>
 <div class="toast" id="toast"></div>
 
 <!-- Main Wallet Screen -->
@@ -1152,7 +1197,7 @@
     <h1 class="title">Wallet</h1>
 
     <div class="header-right">
-      <button class="circle-btn" id="plusBtn" aria-label="Меню добавления и управления">
+      <button class="circle-btn" id="plusBtn" aria-label="Меню добавления">
         <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round">
           <path d="M12 4.5v15M4.5 12h15"/>
         </svg>
@@ -1245,11 +1290,10 @@
   <!-- Empty state -->
   <div class="empty-box" id="emptyBox">
     <div class="empty-title">Карт пока нет</div>
-    <div class="empty-desc">Нажми на «+» вверху, чтобы добавить фото карты или вписать покупку</div>
+    <div class="empty-desc">Нажми на «+» вверху, чтобы добавить карту, Boarding Pass или прозрачный PNG</div>
   </div>
 
   <!-- Cards Stack -->
-  <div class="stack-label" id="stackLabel"></div>
   <div class="card-stack" id="cardStack"></div>
 </div>
 
@@ -1262,12 +1306,12 @@
         <path d="M21.2 21.2l-4.5-4.5"/>
       </svg>
     </button>
-    <input type="text" class="search-input" id="searchInput" placeholder="Поиск карт и покупок...">
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск карт и билетов...">
     <button class="search-clear" id="searchClear" aria-label="Очистить">×</button>
   </div>
 </div>
 
-<!-- Card Detail Screen (Latest Transactions) -->
+<!-- Card / Pass Detail Screen -->
 <div class="detail-view" id="detailView">
   <div class="detail-inner">
     <div class="detail-top">
@@ -1283,7 +1327,7 @@
             <path d="M12 4.5v15M4.5 12h15"/>
           </svg>
         </button>
-        <button class="detail-pill-btn" id="detailDotsBtn" aria-label="Опции карты">
+        <button class="detail-pill-btn" id="detailDotsBtn" aria-label="Опции">
           <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="4.8" cy="12" r="2.55"/>
             <circle cx="12" cy="12" r="2.55"/>
@@ -1293,14 +1337,9 @@
       </div>
     </div>
 
-    <div class="detail-card-wrap" id="detailCardWrap">
-      <img id="detailCardImg" src="" alt="Card">
-    </div>
+    <div class="detail-card-wrap" id="detailCardWrap"></div>
 
-    <div class="detail-tx-area">
-      <div class="tx-section-title">Latest Transactions</div>
-      <div class="tx-box" id="txList"></div>
-    </div>
+    <div class="detail-tx-area" id="detailBottomArea"></div>
   </div>
 </div>
 
@@ -1318,7 +1357,7 @@
     <div class="receipt-hero">
       <div class="receipt-amount" id="receiptAmount">$0.00</div>
       <div class="receipt-merchant" id="receiptMerchant">Merchant</div>
-      <div class="receipt-datetime" id="receiptDatetime">9/27/2026, 10:21 AM</div>
+      <div class="receipt-datetime" id="receiptDatetime">12/11/2026, 10:21 AM</div>
     </div>
 
     <div class="receipt-card-panel">
@@ -1382,7 +1421,7 @@
     </div>
     <div class="field-group">
       <label class="field-label" for="txAmount">Сумма</label>
-      <input type="text" class="field-input" id="txAmount" placeholder="1,286.40">
+      <input type="text" class="field-input" id="txAmount" placeholder="485.00">
     </div>
   </div>
 
@@ -1397,7 +1436,7 @@
     </div>
     <div class="field-group">
       <label class="field-label" for="txDate">Дата и время</label>
-      <input type="text" class="field-input" id="txDate" placeholder="9/27/2026, 10:21 AM">
+      <input type="text" class="field-input" id="txDate">
     </div>
   </div>
 
@@ -1407,10 +1446,69 @@
   </div>
 </div>
 
+<!-- Add Boarding Pass Modal -->
+<div class="modal-sheet" id="bpSheet">
+  <div class="sheet-title">Новый Boarding Pass</div>
+
+  <div class="sheet-row">
+    <div class="field-group">
+      <label class="field-label" for="bpAirline">Авиакомпания</label>
+      <input type="text" class="field-input" id="bpAirline" placeholder="Air Astana">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="bpFlight">Рейс</label>
+      <input type="text" class="field-input" id="bpFlight" placeholder="KC 851">
+    </div>
+  </div>
+
+  <div class="sheet-row">
+    <div class="field-group">
+      <label class="field-label" for="bpFrom">Откуда (код)</label>
+      <input type="text" class="field-input" id="bpFrom" placeholder="CIT" maxlength="4">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="bpTo">Куда (код)</label>
+      <input type="text" class="field-input" id="bpTo" placeholder="ALA" maxlength="4">
+    </div>
+  </div>
+
+  <div class="sheet-row">
+    <div class="field-group">
+      <label class="field-label" for="bpFromCity">Город вылета</label>
+      <input type="text" class="field-input" id="bpFromCity" placeholder="Shymkent">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="bpToCity">Город прилёта</label>
+      <input type="text" class="field-input" id="bpToCity" placeholder="Almaty">
+    </div>
+  </div>
+
+  <div class="sheet-row">
+    <div class="field-group">
+      <label class="field-label" for="bpGate">Gate / Место</label>
+      <input type="text" class="field-input" id="bpGate" placeholder="B4 • 12A">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="bpColor">Цвет талона</label>
+      <select class="field-select" id="bpColor">
+        <option value="linear-gradient(135deg, #0a84ff, #0040dd)">Синий (Sky)</option>
+        <option value="linear-gradient(135deg, #1c1c1e, #3a3a3c)">Чёрный (Business)</option>
+        <option value="linear-gradient(135deg, #ff9f0a, #d95d00)">Золотой (First)</option>
+        <option value="linear-gradient(135deg, #30d158, #198754)">Зелёный (Fly)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sheet-actions">
+    <button class="sheet-btn cancel" id="bpCancelBtn">Отмена</button>
+    <button class="sheet-btn save" id="bpSaveBtn">Создать</button>
+  </div>
+</div>
+
 <script>
 (() => {
-  const STORAGE_KEY = 'ios_wallet_clone_v3';
-  const PROMO_KEY = 'ios_wallet_promo_v3';
+  const STORAGE_KEY = 'ios_wallet_clone_v4';
+  const PROMO_KEY = 'ios_wallet_promo_v4';
 
   let cards = [];
   let selectedCardId = null;
@@ -1420,7 +1518,13 @@
   let isAnimatingCard = false;
   let lastSourceEl = null;
 
+  // Pull-down accordion physics state
+  let isPullingStack = false;
+  let pullStartY = 0;
+  let didDragStack = false;
+
   const photoInput = document.getElementById('photoInput');
+  const pngInput = document.getElementById('pngInput');
   const toastEl = document.getElementById('toast');
 
   const walletView = document.getElementById('walletView');
@@ -1437,7 +1541,6 @@
   const promoGet = document.getElementById('promoGet');
 
   const emptyBox = document.getElementById('emptyBox');
-  const stackLabel = document.getElementById('stackLabel');
   const cardStack = document.getElementById('cardStack');
 
   const searchPill = document.getElementById('searchPill');
@@ -1449,8 +1552,7 @@
   const detailPlusTxBtn = document.getElementById('detailPlusTxBtn');
   const detailDotsBtn = document.getElementById('detailDotsBtn');
   const detailCardWrap = document.getElementById('detailCardWrap');
-  const detailCardImg = document.getElementById('detailCardImg');
-  const txList = document.getElementById('txList');
+  const detailBottomArea = document.getElementById('detailBottomArea');
 
   const closeReceiptBtn = document.getElementById('closeReceiptBtn');
   const receiptAmount = document.getElementById('receiptAmount');
@@ -1478,6 +1580,18 @@
   const txCancelBtn = document.getElementById('txCancelBtn');
   const txSaveBtn = document.getElementById('txSaveBtn');
 
+  const bpSheet = document.getElementById('bpSheet');
+  const bpAirline = document.getElementById('bpAirline');
+  const bpFlight = document.getElementById('bpFlight');
+  const bpFrom = document.getElementById('bpFrom');
+  const bpTo = document.getElementById('bpTo');
+  const bpFromCity = document.getElementById('bpFromCity');
+  const bpToCity = document.getElementById('bpToCity');
+  const bpGate = document.getElementById('bpGate');
+  const bpColor = document.getElementById('bpColor');
+  const bpCancelBtn = document.getElementById('bpCancelBtn');
+  const bpSaveBtn = document.getElementById('bpSaveBtn');
+
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
@@ -1490,13 +1604,13 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
     } catch (_) {
-      showToast('Не хватило места для сохранения фото');
+      showToast('Не хватило памяти для сохранения');
     }
   }
 
   function load() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ios_wallet_clone_v3');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) cards = parsed;
@@ -1522,6 +1636,12 @@
     photoInput.click();
   }
 
+  function triggerAddPng() {
+    closePopover();
+    pngInput.value = '';
+    pngInput.click();
+  }
+
   photoInput.addEventListener('change', async (e) => {
     const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
     if (!files.length) return;
@@ -1532,6 +1652,7 @@
       const name = f.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Card';
       added.push({
         id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        type: 'card',
         name,
         src,
         transactions: []
@@ -1544,15 +1665,79 @@
     showToast(added.length > 1 ? `Добавлено карт: ${added.length}` : 'Карта добавлена');
   });
 
+  pngInput.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+    if (!files.length) return;
+
+    const added = [];
+    for (const f of files) {
+      const src = await readFile(f);
+      const name = f.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Pass PNG';
+      added.push({
+        id: 'png_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        type: 'png',
+        name,
+        src,
+        transactions: []
+      });
+    }
+
+    cards = [...added, ...cards];
+    save();
+    renderStack(new Set(added.map(x => x.id)));
+    showToast('Прозрачный PNG добавлен');
+  });
+
+  function renderCardVisual(card) {
+    if (card.type === 'boarding') {
+      const bp = card.bp || {};
+      const parts = (bp.gate || 'B4 • 12A').split('•');
+      const gate = (parts[0] || 'B4').trim();
+      const seat = (parts[1] || '12A').trim();
+      return `
+        <div class="bp-card" style="background: ${esc(bp.color || 'linear-gradient(135deg, #0a84ff, #0040dd)')};">
+          <div class="bp-top">
+            <span class="bp-airline">${esc(bp.airline || 'AIR ASTANA')}</span>
+            <span class="bp-flight-badge">${esc(bp.flight || 'KC 851')}</span>
+          </div>
+          <div class="bp-route">
+            <div>
+              <div class="bp-code">${esc(bp.from || 'CIT')}</div>
+              <div class="bp-city">${esc(bp.fromCity || 'Shymkent')}</div>
+            </div>
+            <div class="bp-plane-line">
+              <span class="bp-dash"></span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+                <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+              </svg>
+              <span class="bp-dash"></span>
+            </div>
+            <div style="text-align:right;">
+              <div class="bp-code">${esc(bp.to || 'ALA')}</div>
+              <div class="bp-city">${esc(bp.toCity || 'Almaty')}</div>
+            </div>
+          </div>
+          <div class="bp-meta">
+            <div><div class="bp-meta-lbl">Gate</div><div class="bp-meta-val">${esc(gate)}</div></div>
+            <div><div class="bp-meta-lbl">Seat</div><div class="bp-meta-val">${esc(seat)}</div></div>
+            <div><div class="bp-meta-lbl">Boarding</div><div class="bp-meta-val">14:20</div></div>
+            <div style="text-align:right;"><div class="bp-meta-lbl">Passenger</div><div class="bp-meta-val">D. MURATOV</div></div>
+          </div>
+        </div>
+      `;
+    }
+    return `<img src="${card.src}" alt="${esc(card.name)}">`;
+  }
+
   function getFilteredCards() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return cards;
     return cards.filter(c =>
       c.name.toLowerCase().includes(q) ||
+      (c.bp && `${c.bp.airline} ${c.bp.flight} ${c.bp.from} ${c.bp.to}`.toLowerCase().includes(q)) ||
       (c.transactions || []).some(t =>
         t.merchant.toLowerCase().includes(q) ||
-        t.amount.toLowerCase().includes(q) ||
-        t.status.toLowerCase().includes(q)
+        t.amount.toLowerCase().includes(q)
       )
     );
   }
@@ -1562,10 +1747,6 @@
     const hasCards = cards.length > 0;
 
     emptyBox.classList.toggle('hidden', hasCards);
-    stackLabel.classList.toggle('visible', hasCards);
-    stackLabel.textContent = hasCards
-      ? (searchQuery.trim() ? `Найдено: ${list.length}` : `Карты: ${cards.length}`)
-      : '';
 
     cardStack.innerHTML = '';
     if (!list.length) {
@@ -1580,35 +1761,115 @@
 
     list.forEach((card, i) => {
       const el = document.createElement('div');
-      el.className = 'wallet-card' + (newIds.has(card.id) ? ' entering' : '');
+      el.className = 'wallet-card'
+        + (card.type === 'png' ? ' is-png' : '')
+        + (newIds.has(card.id) ? ' entering' : '');
       el.style.zIndex = String(list.length - i);
+      el.dataset.baseY = String(i * step);
+      el.dataset.index = String(i);
       el.style.setProperty('--stack-y', `${i * step}px`);
       el.style.transform = `translate3d(0, ${i * step}px, 0)`;
+      el.innerHTML = renderCardVisual(card);
 
-      const img = document.createElement('img');
-      img.src = card.src;
-      img.alt = card.name;
-      el.appendChild(img);
-
-      el.addEventListener('click', () => openCardDetail(card.id, el));
+      el.addEventListener('click', () => {
+        if (didDragStack) return;
+        openCardDetail(card.id, el);
+      });
       cardStack.appendChild(el);
     });
   }
 
-  function glideCard(src, fromRect, toRect, onDone) {
+  /* Native iOS Wallet Pull-Down Accordion Effect */
+  function applyPullPhysics(pullDist) {
+    const cardEls = Array.from(cardStack.querySelectorAll('.wallet-card'));
+    if (!cardEls.length) return;
+
+    const total = cardEls.length;
+    // Rubber-band curve like iOS UIScrollView
+    const damped = Math.pow(pullDist, 0.84) * 1.45;
+
+    if (!promoCard.classList.contains('hidden')) {
+      promoCard.style.transition = 'none';
+      promoCard.style.transform = `translate3d(0, ${damped * 0.38}px, 0)`;
+    }
+
+    cardEls.forEach((el, idx) => {
+      el.classList.add('dragging');
+      const baseY = parseFloat(el.dataset.baseY) || 0;
+      // Top cards move down faster than bottom cards -> reveals top edge of cards underneath!
+      const weight = (total - idx) / total;
+      const spreadOffset = damped * (0.35 + weight * 0.95);
+      el.style.transform = `translate3d(0, ${baseY + spreadOffset}px, 0)`;
+    });
+  }
+
+  function releasePullPhysics() {
+    const cardEls = Array.from(cardStack.querySelectorAll('.wallet-card'));
+
+    if (!promoCard.classList.contains('hidden')) {
+      promoCard.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)';
+      promoCard.style.transform = 'translate3d(0, 0, 0)';
+      setTimeout(() => { promoCard.style.transition = ''; }, 490);
+    }
+
+    cardEls.forEach((el) => {
+      el.classList.remove('dragging');
+      const baseY = parseFloat(el.dataset.baseY) || 0;
+      el.style.transform = `translate3d(0, ${baseY}px, 0)`;
+    });
+  }
+
+  document.body.addEventListener('touchstart', (e) => {
+    if (detailView.classList.contains('open') || receiptView.classList.contains('open') || backdrop.classList.contains('open')) {
+      return;
+    }
+    if (document.body.scrollTop <= 0 && e.touches.length === 1) {
+      isPullingStack = true;
+      pullStartY = e.touches[0].clientY;
+      didDragStack = false;
+    }
+  }, { passive: true });
+
+  document.body.addEventListener('touchmove', (e) => {
+    if (!isPullingStack) return;
+    if (document.body.scrollTop > 0) {
+      isPullingStack = false;
+      releasePullPhysics();
+      return;
+    }
+    const deltaY = e.touches[0].clientY - pullStartY;
+    if (deltaY > 6) {
+      didDragStack = true;
+      applyPullPhysics(deltaY - 6);
+    } else if (didDragStack) {
+      applyPullPhysics(0);
+    }
+  }, { passive: true });
+
+  document.body.addEventListener('touchend', () => {
+    if (!isPullingStack) return;
+    isPullingStack = false;
+    releasePullPhysics();
+    setTimeout(() => { didDragStack = false; }, 60);
+  }, { passive: true });
+
+  document.body.addEventListener('touchcancel', () => {
+    if (!isPullingStack) return;
+    isPullingStack = false;
+    releasePullPhysics();
+    didDragStack = false;
+  }, { passive: true });
+
+  function glideCard(card, fromRect, toRect, onDone) {
     const flyer = document.createElement('div');
-    flyer.className = 'flying-card';
+    flyer.className = 'flying-card' + (card.type === 'png' ? ' is-png' : '');
     flyer.style.left = `${fromRect.left}px`;
     flyer.style.top = `${fromRect.top}px`;
     flyer.style.width = `${fromRect.width}px`;
     flyer.style.height = `${fromRect.height}px`;
     flyer.style.transformOrigin = '0 0';
     flyer.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
-
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = '';
-    flyer.appendChild(img);
+    flyer.innerHTML = renderCardVisual(card);
     document.body.appendChild(flyer);
 
     const dx = toRect.left - fromRect.left;
@@ -1641,15 +1902,31 @@
     isAnimatingCard = true;
     selectedCardId = cardId;
     lastSourceEl = sourceEl;
-    detailCardImg.src = card.src;
-    renderTransactions(card);
+
+    detailCardWrap.className = 'detail-card-wrap glide-hidden' + (card.type === 'png' ? ' is-png' : '');
+    detailCardWrap.innerHTML = renderCardVisual(card);
+
+    if (card.type === 'boarding') {
+      detailPlusTxBtn.style.display = 'none';
+      detailBottomArea.innerHTML = `
+        <div class="bp-detail-barcode">
+          <div class="bp-barcode-bars"></div>
+          <div class="bp-barcode-code">ETKT 4652910482910 • BOARDING PASS</div>
+        </div>
+      `;
+    } else {
+      detailPlusTxBtn.style.display = 'flex';
+      detailBottomArea.innerHTML = `
+        <div class="tx-section-title">Latest Transactions</div>
+        <div class="tx-box" id="txList"></div>
+      `;
+      renderTransactions(card);
+    }
 
     const fromRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
 
-    detailCardWrap.classList.add('glide-hidden');
     detailView.scrollTop = 0;
     detailView.classList.add('open');
-
     walletView.classList.add('dimmed');
     searchFabWrap.style.opacity = '0';
     searchFabWrap.style.pointerEvents = 'none';
@@ -1657,7 +1934,7 @@
     requestAnimationFrame(() => {
       const toRect = detailCardWrap.getBoundingClientRect();
       if (fromRect && fromRect.width > 0 && toRect.width > 0) {
-        glideCard(card.src, fromRect, toRect, () => {
+        glideCard(card, fromRect, toRect, () => {
           detailCardWrap.classList.remove('glide-hidden');
           isAnimatingCard = false;
         });
@@ -1673,6 +1950,7 @@
     closePopover();
     isAnimatingCard = true;
 
+    const card = cards.find(c => c.id === selectedCardId);
     const fromRect = detailCardWrap.getBoundingClientRect();
     const targetCardEl = lastSourceEl && lastSourceEl.isConnected
       ? lastSourceEl
@@ -1683,11 +1961,11 @@
     searchFabWrap.style.opacity = '1';
     searchFabWrap.style.pointerEvents = 'auto';
 
-    if (fromRect.width > 0 && toRect && toRect.width > 0) {
+    if (card && fromRect.width > 0 && toRect && toRect.width > 0) {
       detailCardWrap.classList.add('glide-hidden');
       detailView.classList.remove('open');
 
-      glideCard(detailCardImg.src, fromRect, toRect, () => {
+      glideCard(card, fromRect, toRect, () => {
         detailCardWrap.classList.remove('glide-hidden');
         selectedCardId = null;
         lastSourceEl = null;
@@ -1710,11 +1988,13 @@
   }
 
   function renderTransactions(card) {
+    const txListEl = document.getElementById('txList');
+    if (!txListEl) return;
     const txs = card.transactions || [];
-    txList.innerHTML = '';
+    txListEl.innerHTML = '';
 
     if (!txs.length) {
-      txList.innerHTML = '<div class="tx-empty">Покупок пока нет — добавь через «+» вверху</div>';
+      txListEl.innerHTML = '<div class="tx-empty">Покупок пока нет — добавь через «+» вверху</div>';
       return;
     }
 
@@ -1741,7 +2021,7 @@
       `;
 
       row.addEventListener('click', () => openReceipt(card, tx));
-      txList.appendChild(row);
+      txListEl.appendChild(row);
     });
   }
 
@@ -1774,14 +2054,8 @@
   }
 
   closeReceiptBtn.addEventListener('click', closeReceipt);
-
-  receiptContactBtn.addEventListener('click', () => {
-    showToast(receiptContactBtn.textContent);
-  });
-
-  receiptReportBtn.addEventListener('click', () => {
-    showToast('Merchant info feedback sent');
-  });
+  receiptContactBtn.addEventListener('click', () => showToast(receiptContactBtn.textContent));
+  receiptReportBtn.addEventListener('click', () => showToast('Merchant info feedback sent'));
 
   receiptDeleteBtn.addEventListener('click', () => {
     const card = cards.find(c => c.id === selectedCardId);
@@ -1818,7 +2092,13 @@
     };
 
     if (mode === 'plus') {
-      addItem('Добавить фото карты', triggerAddPhoto);
+      addItem('Добавить карту (фото)', triggerAddPhoto);
+      addItem('Добавить Boarding Pass', () => {
+        closePopover();
+        openBpSheet();
+      });
+      addItem('Добавить прозрачный PNG', triggerAddPng);
+      addSep();
       addItem('Вписать покупку', () => {
         closePopover();
         openTxSheet(selectedCardId);
@@ -1833,11 +2113,6 @@
         });
       }
     } else if (mode === 'dots') {
-      addItem('Добавить фото карты', triggerAddPhoto);
-      addItem('Вписать покупку', () => {
-        closePopover();
-        openTxSheet(null);
-      });
       addItem('Показать Passes & Tickets', () => {
         promoCard.classList.remove('hidden');
         try { localStorage.removeItem(PROMO_KEY); } catch (_) {}
@@ -1845,21 +2120,24 @@
       });
       if (cards.length) {
         addSep();
-        addItem('Удалить все карты', () => {
+        addItem('Удалить всё', () => {
           cards = [];
           save();
           closePopover();
           renderStack();
-          showToast('Все карты удалены');
+          showToast('Всё удалено');
         }, true);
       }
     } else if (mode === 'detail') {
-      addItem('Вписать покупку', () => {
-        closePopover();
-        openTxSheet(selectedCardId);
-      });
-      addSep();
-      addItem('Удалить эту карту', () => {
+      const card = cards.find(c => c.id === selectedCardId);
+      if (card && card.type !== 'boarding') {
+        addItem('Вписать покупку', () => {
+          closePopover();
+          openTxSheet(selectedCardId);
+        });
+        addSep();
+      }
+      addItem('Удалить из Wallet', () => {
         const id = selectedCardId;
         closePopover();
         closeCardDetail();
@@ -1885,7 +2163,7 @@
     cards = cards.filter(c => c.id !== id);
     save();
     renderStack();
-    showToast('Карта удалена');
+    showToast('Удалено');
   }
 
   function formatCurrentDateTime() {
@@ -1902,13 +2180,14 @@
   }
 
   function openTxSheet(presetCardId) {
-    if (!cards.length) {
-      showToast('Сначала добавь фото карты');
+    const validCards = cards.filter(c => c.type !== 'boarding');
+    if (!validCards.length) {
+      showToast('Сначала добавь карту');
       return;
     }
 
     txCardSelect.innerHTML = '';
-    cards.forEach(c => {
+    validCards.forEach(c => {
       const opt = document.createElement('option');
       opt.value = c.id;
       opt.textContent = c.name;
@@ -1934,8 +2213,53 @@
 
   function closeTxSheet() {
     txSheet.classList.remove('open');
-    if (!popoverMode) backdrop.classList.remove('open');
+    if (!popoverMode && !bpSheet.classList.contains('open')) backdrop.classList.remove('open');
   }
+
+  function openBpSheet() {
+    bpAirline.value = '';
+    bpFlight.value = '';
+    bpFrom.value = '';
+    bpTo.value = '';
+    bpFromCity.value = '';
+    bpToCity.value = '';
+    bpGate.value = '';
+    backdrop.classList.add('open');
+    bpSheet.classList.add('open');
+    setTimeout(() => bpAirline.focus(), 150);
+  }
+
+  function closeBpSheet() {
+    bpSheet.classList.remove('open');
+    if (!popoverMode && !txSheet.classList.contains('open')) backdrop.classList.remove('open');
+  }
+
+  bpCancelBtn.addEventListener('click', closeBpSheet);
+
+  bpSaveBtn.addEventListener('click', () => {
+    const airline = bpAirline.value.trim() || 'Air Astana';
+    const flight = bpFlight.value.trim().toUpperCase() || 'KC 851';
+    const from = bpFrom.value.trim().toUpperCase() || 'CIT';
+    const to = bpTo.value.trim().toUpperCase() || 'ALA';
+    const fromCity = bpFromCity.value.trim() || 'Shymkent';
+    const toCity = bpToCity.value.trim() || 'Almaty';
+    const gate = bpGate.value.trim().toUpperCase() || 'B4 • 12A';
+    const color = bpColor.value;
+
+    const newBp = {
+      id: 'bp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      type: 'boarding',
+      name: `${airline} ${flight} (${from}→${to})`,
+      bp: { airline, flight, from, to, fromCity, toCity, gate, color },
+      transactions: []
+    };
+
+    cards = [newBp, ...cards];
+    save();
+    closeBpSheet();
+    renderStack(new Set([newBp.id]));
+    showToast('Boarding Pass добавлен');
+  });
 
   txCancelBtn.addEventListener('click', closeTxSheet);
 
@@ -1998,6 +2322,7 @@
   backdrop.addEventListener('click', () => {
     closePopover();
     closeTxSheet();
+    closeBpSheet();
   });
 
   promoClose.addEventListener('click', () => {
